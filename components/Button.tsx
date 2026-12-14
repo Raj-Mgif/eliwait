@@ -19,8 +19,11 @@ type ButtonProps = {
 const base =
   "inline-flex min-h-12 items-center justify-center rounded-full px-6 py-2 text-center text-[19px] leading-tight font-bold transition-colors sm:whitespace-nowrap";
 
+// Shared with the form's submit <button>, which can't be a link.
+export const buttonClass = (variant: keyof typeof variants = "primary") => `${base} ${variants[variant]}`;
+
 export function Button({ href, variant = "primary", external, className = "", onClick, children }: ButtonProps) {
-  const classes = `${base} ${variants[variant]} ${className}`;
+  const classes = `${buttonClass(variant)} ${className}`;
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={classes} onClick={onClick}>
