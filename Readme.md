@@ -57,6 +57,7 @@ Every change to the project is recorded here, and the affected docs are updated 
 
 | Date | Change | Docs updated |
 |---|---|---|
+| 2026-12-15 | Primary logo added (`public/brand/`, originals in `design/`): header, footer, share images and Organization JSON-LD | Design.md, Feature.md |
 | 2026-12-14 | SEO pass: titles and descriptions per page, canonicals, Open Graph and Twitter share images, JSON-LD (Organization, LocalBusiness, Service, FAQPage, BreadcrumbList), sitemap, robots (production only), branded 404, `lang="en-IN"`, industry links to Contact, stand-in favicon | Feature.md |
 | 2026-12-14 | Contact form validates with the shared Zod schema before sending; Playwright and axe end-to-end tests added (installed Chrome, port 3200) | Setup.md, Testing.md |
 | 2026-12-14 | `/api/contact` built: phone saved with country code, blank optional fields allowed, plain-text lead email, in-memory rate limit, 24-month delete job, Privacy wording matches it | API.md, Database.md, Integration.md, Testing.md |

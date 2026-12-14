@@ -33,11 +33,10 @@ function breadcrumb(path: PagePath) {
   };
 }
 
-// No address, logo, ratings or reviews: none are confirmed (docs/Agent.md rule 5). Add the logo URL once
-// the logo files are in public/brand/.
+// No address, ratings or reviews: none are confirmed (docs/Agent.md rule 5).
 function homeNodes() {
   return [
-    { ...provider, description: seo["/"].description, ...(socialProfiles.length ? { sameAs: socialProfiles } : {}) },
+    { ...provider, logo: `${siteUrl}/brand/ELIWAIT-Technologies-primary-light.svg`, description: seo["/"].description, ...(socialProfiles.length ? { sameAs: socialProfiles } : {}) },
     {
       "@type": "LocalBusiness",
       "@id": `${siteUrl}/#localbusiness`,

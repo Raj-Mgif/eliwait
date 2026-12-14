@@ -14,6 +14,8 @@ ELIWAIT ends the wait. The logo shows it: the **e** is a clock and the **a** is 
 | Alternate logo | `ELIWAIT-Technologies-alternate-light.svg` / `-dark.svg` | Square spaces, social profiles, splash screens |
 | Favicon | `favicon.ico`, `favicon-32.png`, `favicon-180.png` (Apple), `favicon-192.png` (Android) | Browser tab, home-screen icon |
 
+In the repo: the primary logo is in `public/brand/` (`ELIWAIT-Technologies-primary-light.svg`, Ink for light backgrounds; `-primary-dark.svg`, white for dark backgrounds), with the originals in `design/`. The footer uses `-primary-dark.svg` until the alternate logo arrives. Shown 36 px tall (128 px wide).
+
 Final logo: concept 9, the all-lowercase "eliwait" wordmark with the clock e and spinner a (locked on the design canvas).
 
 ### Approved colour combinations
