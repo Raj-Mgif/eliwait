@@ -36,10 +36,10 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper">
-      <div className="wrap flex h-[72px] items-center justify-between gap-6">
+      <div className="wrap flex h-[72px] items-center gap-8">
         {logoLink}
 
-        <nav aria-label={ui.mainNav} className="hidden lg:block">
+        <nav aria-label={ui.mainNav} className="ml-auto hidden lg:block">
           <ul className="flex gap-7 text-base text-ink">
             {nav.map((item) => {
               const current = pathname === item.href;
@@ -58,7 +58,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <div className="hidden sm:block">
             <Button href={consultation.href}>{consultation.label}</Button>
           </div>
