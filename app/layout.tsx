@@ -14,7 +14,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "ELIWAIT Technologies",
+  title: { default: "ELIWAIT Technologies", template: "%s | ELIWAIT Technologies" },
   description:
     "Business automation and digital solutions for small and medium-sized businesses.",
 };
