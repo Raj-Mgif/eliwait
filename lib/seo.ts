@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import { faq } from "@/content/faq";
+import { seo, type PagePath } from "@/content/seo";
+import { services } from "@/content/services";
+import { business, contact, socialProfiles } from "@/content/site";
+
+// The real domain goes in NEXT_PUBLIC_SITE_URL; Vercel's production domain is the fallback.
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+).replace(/\/$/, "");
+
+export function pageMetadata(path: PagePath): Metadata {
+  const { title, description } = seo[path];
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: path },
+    openGraph: { title, description, url: path, siteName: business.name, locale: "en_IN", type: "website" },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
+
+const orgId = `${siteUrl}/#organization`;
+const provider = { "@type": "Organization", "@id": orgId, name: business.name, url: siteUrl };
+const area = { "@type": "City", name: business.city };
+
+function breadcrumb(path: PagePath) {
+  const trail: PagePath[] = path === "/" ? ["/"] : ["/", path];
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: seo[p].name, item: `${siteUrl}${p === "/" ? "" : p}` })),
+  };
+}
+
+// No address, logo, ratings or reviews: none are confirmed (docs/Agent.md rule 5). Add the logo URL once
+// the logo files are in public/brand/.
+function homeNodes() {
+  return [
+    { ...provider, description: seo["/"].description, ...(socialProfiles.length ? { sameAs: socialProfiles } : {}) },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${siteUrl}/#localbusiness`,
+      name: business.name,
+      url: siteUrl,
+      image: `${siteUrl}/opengraph-image`,
+      telephone: contact.whatsappDisplay,
+      address: { "@type": "PostalAddress", addressLocality: business.city, addressCountry: "IN" },
+      areaServed: area,
+      parentOrganization: { "@id": orgId },
+      ...(socialProfiles.length ? { sameAs: socialProfiles } : {}),
+    },
+  ];
+}
+
+const serviceNodes = () =>
+  services.map((s) => ({
+    "@type": "Service",
+    name: s.title,
+    serviceType: s.title,
+    description: s.pageSummary,
+    url: `${siteUrl}/solutions#${s.id}`,
+    provider,
+    areaServed: area,
+  }));
+
+const faqNode = () => ({
+  "@type": "FAQPage",
+  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+});
+
+// Every page gets its breadcrumb; Home, Solutions and Contact add their own entries.
+export function structuredData(path: PagePath) {
+  const extra = path === "/" ? homeNodes() : path === "/solutions" ? serviceNodes() : path === "/contact" ? [faqNode()] : [];
+  return { "@context": "https://schema.org", "@graph": [...extra, breadcrumb(path)] };
+}

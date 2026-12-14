@@ -4,8 +4,6 @@ import { services } from "./services";
 // Contact page and consultation form copy. Option values match docs/API.md.
 
 export const contactPage = {
-  title: "Contact",
-  description: "Book a free consultation with ELIWAIT Technologies. We reply on WhatsApp.",
   heading: "Book a free consultation",
   text: "Tell us a little about your business. We'll reply on WhatsApp and show you where your customers are waiting.",
   whatsappCard: {

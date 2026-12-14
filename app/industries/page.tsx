@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { industriesPage, otherIndustries, topIndustries } from "@/content/industries";
 import { consultation } from "@/content/site";
 
-export const metadata: Metadata = { title: industriesPage.title, description: industriesPage.description };
+export const metadata = pageMetadata("/industries");
 
 export default function IndustriesPage() {
   return (
     <>
+      <JsonLd path="/industries" />
       <PageIntro heading={industriesPage.heading} text={industriesPage.text} />
 
       <section className="wrap grid gap-12 pb-16 md:grid-cols-3 md:gap-8 lg:pb-24">
@@ -47,6 +49,13 @@ export default function IndustriesPage() {
                     <li key={b}>{b}</li>
                   ))}
                 </ul>
+                <Link
+                  href={`${consultation.href}?industry=${ind.id}`}
+                  className="mt-5 inline-block text-base font-semibold text-ember underline underline-offset-2"
+                >
+                  {industriesPage.ctaLabel}
+                  <span className="sr-only">: {ind.name}</span>
+                </Link>
               </article>
             ))}
           </div>

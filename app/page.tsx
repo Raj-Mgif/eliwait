@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Button } from "@/components/Button";
 import { hero, howItWorks, industriesSection, mockup, problemsSection, servicesSection, whyEliwait } from "@/content/home";
@@ -7,9 +9,12 @@ import { services } from "@/content/services";
 import { consultation, whatsapp } from "@/content/site";
 import { whatsappHref } from "@/lib/whatsapp";
 
+export const metadata = pageMetadata("/");
+
 export default function Home() {
   return (
     <>
+      <JsonLd path="/" />
       <Hero />
       <Problems />
       <Services />
@@ -131,6 +136,10 @@ function Industries() {
             <div className="flex aspect-[4/3] items-center justify-center rounded-[20px] bg-line text-sm">{ind.photoLabel}</div>
             <h3 className="mt-5 text-xl lg:text-xl">{ind.name}</h3>
             <p className="mt-2 text-base">{ind.summary}</p>
+            <Link href={`/industries#${ind.id}`} className="mt-4 inline-block text-base font-semibold text-ember underline underline-offset-2">
+              {industriesSection.linkLabel}
+              <span className="sr-only">: {ind.name}</span>
+            </Link>
           </article>
         ))}
       </div>

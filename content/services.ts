@@ -107,8 +107,6 @@ export const services = [
 ];
 
 export const solutionsPage = {
-  title: "Solutions",
-  description: "Business automation, web and mobile development, local SEO and customer experience for small businesses.",
   heading: "Four solutions. One goal: no customer left waiting.",
   text: "Pick one service or combine them. Each one removes a place where your customers wait today.",
   setupHeading: "What we set up",

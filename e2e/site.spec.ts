@@ -2,7 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { form } from "@/content/contact";
 import { hero } from "@/content/home";
-import { consultation, nav, ui, whatsapp } from "@/content/site";
+import { seo, type PagePath } from "@/content/seo";
+import { consultation, nav, notFound, ui, whatsapp } from "@/content/site";
 
 const pages = ["/", "/solutions", "/industries", "/about", "/contact", "/privacy", "/terms"];
 
@@ -49,7 +50,7 @@ test("3. Every nav link reaches its page with the right title", async ({ page })
     const scope = onPhone ? page.getByRole("dialog") : page.getByRole("navigation", { name: ui.mainNav });
     await scope.getByRole("link", { name: item.label, exact: true }).click();
     await expect(page).toHaveURL(item.href);
-    await expect(page).toHaveTitle(`${item.label} | ELIWAIT Technologies`);
+    await expect(page).toHaveTitle(seo[item.href as PagePath].title);
   }
 });
 
@@ -119,7 +120,9 @@ test("6. WhatsApp button links to wa.me with the prefilled text", async ({ page 
 test("7. Unknown URL shows the 404 page", async ({ page }) => {
   const response = await page.goto("/no-such-page");
   expect(response?.status()).toBe(404);
-  await expect(page.getByText("404").first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: notFound.title })).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: notFound.home.label })).toHaveAttribute("href", "/");
+  await expect(page.locator("main").getByRole("link", { name: consultation.label })).toHaveAttribute("href", "/contact");
 });
 
 for (const path of pages) {
@@ -129,5 +132,14 @@ for (const path of pages) {
     const { violations } = await new AxeBuilder({ page }).exclude("nextjs-portal").analyze();
     const serious = violations.filter((v) => v.impact === "serious" || v.impact === "critical");
     expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+  });
+
+  test(`9. ${path} has one h1, a canonical URL and valid JSON-LD`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", new RegExp(`${path === "/" ? "/?" : path}$`));
+    const jsonld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    expect(jsonld).toHaveLength(1);
+    expect(JSON.parse(jsonld[0])["@graph"].length).toBeGreaterThan(0);
   });
 }

@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { PageIntro } from "@/components/PageIntro";
 import { aboutPage } from "@/content/about";
 
-export const metadata: Metadata = { title: aboutPage.title, description: aboutPage.description };
+export const metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   const { story, mission, vision, howWeWork, team } = aboutPage;
   return (
     <>
+      <JsonLd path="/about" />
       <PageIntro heading={aboutPage.heading} text={aboutPage.text} />
 
       <section className="bg-mist py-16 lg:py-20">

@@ -64,8 +64,6 @@ export const otherIndustries = [
 ];
 
 export const industriesPage = {
-  title: "Industries",
-  description: "Booking, reminders and WhatsApp automation for salons, dental clinics, restaurants and other local businesses.",
   heading: "Built for businesses that run on bookings",
   text: "We focus on businesses where a slow reply means a lost customer. These three come first.",
   ctaLabel: "Book a consultation for your business",

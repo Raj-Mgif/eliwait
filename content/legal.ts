@@ -6,7 +6,6 @@ const updated = "Last updated: [DATE]. Draft: have this reviewed by a lawyer bef
 
 export const privacy = {
   title: "Privacy Policy",
-  description: "How ELIWAIT Technologies uses the details you send through the consultation form and WhatsApp.",
   updated,
   sections: [
     { heading: "Who we are", text: `ELIWAIT Technologies, ${contact.location}. Contact: ${contact.email}.` },
@@ -36,7 +35,6 @@ export const privacy = {
 
 export const terms = {
   title: "Terms of Use",
-  description: "Terms of use for the ELIWAIT Technologies website.",
   updated,
   sections: [
     {

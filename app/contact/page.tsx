@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { Button } from "@/components/Button";
 import { ContactForm, PreselectedContactForm } from "@/components/ContactForm";
@@ -7,11 +8,12 @@ import { faq } from "@/content/faq";
 import { contact, whatsapp } from "@/content/site";
 import { whatsappHref } from "@/lib/whatsapp";
 
-export const metadata: Metadata = { title: contactPage.title, description: contactPage.description };
+export const metadata = pageMetadata("/contact");
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd path="/contact" />
       <section className="bg-mist py-14 lg:py-20">
         <div className="wrap">
           <h1>{contactPage.heading}</h1>

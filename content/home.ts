@@ -35,6 +35,7 @@ export const industriesSection = {
   heading: "Built for businesses that run on bookings",
   more: "We also work with gyms and fitness studios, retail and local shops, and other service businesses.",
   moreLink: { label: "See all industries", href: "/industries" },
+  linkLabel: "See details", // same wording as the service cards
 };
 
 export const howItWorks = {

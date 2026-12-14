@@ -1,9 +1,15 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 import { terms } from "@/content/legal";
 
-export const metadata: Metadata = { title: terms.title, description: terms.description };
+export const metadata = pageMetadata("/terms");
 
 export default function TermsPage() {
-  return <LegalPage {...terms} />;
+  return (
+    <>
+      <JsonLd path="/terms" />
+      <LegalPage {...terms} />
+    </>
+  );
 }

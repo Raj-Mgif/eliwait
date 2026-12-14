@@ -4,7 +4,8 @@ import { CtaBand } from "@/components/CtaBand";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { ui } from "@/content/site";
+import { business, ui } from "@/content/site";
+import { siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -13,15 +14,15 @@ const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
 });
 
+// Pages set their own title, description, canonical and share tags (lib/seo.ts); this covers the 404 page.
 export const metadata: Metadata = {
-  title: { default: "ELIWAIT Technologies", template: "%s | ELIWAIT Technologies" },
-  description:
-    "Business automation and digital solutions for small and medium-sized businesses.",
-};
+  metadataBase: new URL(siteUrl),
+  title: { default: business.name, template: `%s | ${business.name}` },
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${poppins.variable} antialiased`}>
+    <html lang="en-IN" className={`${poppins.variable} antialiased`}>
       <body className="font-sans">
         <a
           href="#main"

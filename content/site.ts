@@ -16,10 +16,23 @@ export const whatsapp = {
   prefill: "Hi ELIWAIT, I'd like a free consultation",
 };
 
+// Name, phone and city: written once, used by the footer, Contact page and structured data, so they
+// always match the Google Business Profile. Write the phone the way the profile shows it (+91 98765 43210).
+export const business = { name: "ELIWAIT Technologies", city: "[YOUR CITY]", country: "India" };
+
 export const contact = {
   whatsappDisplay: "[YOUR NUMBER]",
   email: "[YOUR EMAIL]",
-  location: "[YOUR CITY], India",
+  location: `${business.city}, ${business.country}`,
+};
+
+// Full URLs of social profiles (Instagram, Facebook, LinkedIn). Empty until they exist; used for sameAs.
+export const socialProfiles: string[] = [];
+
+export const notFound = {
+  title: "Page not found",
+  text: "This page doesn't exist or has moved.",
+  home: { label: "Go to the home page", href: "/" },
 };
 
 export const ctaBand = {
@@ -29,7 +42,7 @@ export const ctaBand = {
 
 export const footer = {
   tagline: "Business automation and digital solutions for small and medium-sized businesses.",
-  company: "ELIWAIT Technologies",
+  company: "ELIWAIT Technologies", // same as business.name
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms", href: "/terms" },

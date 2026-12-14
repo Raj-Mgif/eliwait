@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 import { Button } from "@/components/Button";
 import { PageIntro } from "@/components/PageIntro";
 import { services, solutionsPage } from "@/content/services";
 import { consultation } from "@/content/site";
 
-export const metadata: Metadata = { title: solutionsPage.title, description: solutionsPage.description };
+export const metadata = pageMetadata("/solutions");
 
 export default function SolutionsPage() {
   return (
     <>
+      <JsonLd path="/solutions" />
       <PageIntro heading={solutionsPage.heading} text={solutionsPage.text} />
       {services.map((s, i) => (
         <section
