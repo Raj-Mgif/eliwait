@@ -1,9 +1,9 @@
 // Home page copy. Services, problems and industries live in their own files.
 
 export const hero = {
-  heading: "Your customers stop waiting. Your business keeps moving.",
-  text: "ELIWAIT Technologies sets up WhatsApp automation, online booking, websites and local SEO for salons, clinics, restaurants and local shops. Enquiries get answered, bookings get confirmed and follow-ups go out on their own.",
-  note: "Free consultation, no obligation.",
+  heading: "Websites, apps and digital solutions that grow your business",
+  text: "ELIWAIT Technologies builds websites, mobile apps, custom software and digital marketing for growing businesses, with automation that keeps customers from waiting.",
+  note: "Free quote, no obligation.",
 };
 
 // The drawn WhatsApp booking mockup in the hero.
@@ -21,18 +21,13 @@ export const mockup = {
   badgeText: "reply time, at 10:42 pm",
 };
 
-export const problemsSection = {
-  heading: "Where local businesses lose customers, and how we fix it",
-  intro: "Every lost customer starts with a wait. Each problem on the left has a fix on the right.",
-};
-
 export const servicesSection = {
-  heading: "Four ways we keep your business moving",
+  heading: "Everything your business needs online",
   linkLabel: "See details",
 };
 
 export const industriesSection = {
-  heading: "Built for businesses that run on bookings",
+  heading: "Built for businesses like yours",
   more: "We also work with gyms and fitness studios, retail and local shops, and other service businesses.",
   moreLink: { label: "See all industries", href: "/industries" },
   linkLabel: "See details", // same wording as the service cards
@@ -41,35 +36,25 @@ export const industriesSection = {
 export const howItWorks = {
   heading: "How it works",
   steps: [
-    {
-      title: "Free consultation",
-      text: "Tell us how you take enquiries and bookings today. We show you where customers are left waiting.",
-    },
-    {
-      title: "Setup",
-      text: "We build the automation, website or listing and connect it to your WhatsApp number.",
-    },
-    {
-      title: "It runs on its own",
-      text: "Customers get answers and reminders around the clock. You see every lead in one place.",
-    },
+    { title: "Discover", text: "We learn how your business works today and what you want to improve." },
+    { title: "Design", text: "We plan the solution and show you how it will look and work before we build it." },
+    { title: "Develop", text: "We build and test it, and keep you updated on WhatsApp as we go." },
+    { title: "Launch & support", text: "We launch it, show you how to use it and stay a message away for support." },
   ],
 };
 
+// To confirm: proposed in the repositioning brief, not yet approved as final copy.
 export const whyEliwait = {
   heading: "Why ELIWAIT",
   points: [
-    {
-      title: "One partner for everything",
-      text: "Automation, website and Google listing from one team, so they work together.",
-    },
-    {
-      title: "Made for small businesses",
-      text: "Plans and tools sized for a salon or a clinic, not a corporation.",
-    },
-    {
-      title: "Support on WhatsApp",
-      text: "Reach us the same way your customers reach you.",
-    },
+    { title: "One team for everything", text: "Web, apps, marketing and automation from one team, so it all works together." },
+    { title: "Built for small and medium businesses", text: "Solutions sized for a growing business, not a corporation." },
+    { title: "Clear quotes before work starts", text: "You see the scope and price in writing before we begin." },
+    { title: "Support on WhatsApp", text: "Reach us the same way your customers reach you." },
   ],
+};
+
+export const problemsSection = {
+  heading: "Common problems, and how we fix them",
+  intro: "Each problem on the left has a fix on the right.",
 };

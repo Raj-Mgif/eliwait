@@ -104,7 +104,7 @@ function Services() {
   return (
     <section className="wrap py-16 lg:py-28">
       <h2 className="max-w-[560px]">{servicesSection.heading}</h2>
-      <div className="mt-10 grid gap-4 rounded-[28px] bg-mist p-3 sm:p-5 md:grid-cols-2 md:gap-5">
+      <div className="mt-10 grid gap-4 rounded-[28px] bg-mist p-3 sm:p-5 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
         {services.map((s) => (
           <article key={s.id} className="rounded-[20px] bg-paper p-6 lg:p-8">
             <h3>{s.title}</h3>
@@ -158,7 +158,7 @@ function HowItWorks() {
     <section className="bg-ink py-16 text-white/75 lg:py-24">
       <div className="wrap">
         <h2 className="text-white">{howItWorks.heading}</h2>
-        <ol className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
+        <ol className="mt-12 grid gap-12 md:grid-cols-2 md:gap-10 lg:grid-cols-4">
           {howItWorks.steps.map((step, i) => (
             <li key={step.title}>
               <span aria-hidden="true" className="block text-6xl leading-none font-bold text-signal">
@@ -178,7 +178,7 @@ function WhyEliwait() {
   return (
     <section className="wrap pt-16 lg:pt-24">
       <h2>{whyEliwait.heading}</h2>
-      <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+      <ul className="mt-10 grid gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
         {whyEliwait.points.map((p) => (
           <li key={p.title} className="border-t-[3px] border-ink pt-6">
             <h3 className="text-xl lg:text-xl">{p.title}</h3>

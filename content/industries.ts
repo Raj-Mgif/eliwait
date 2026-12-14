@@ -5,7 +5,7 @@ export const topIndustries = [
   {
     id: "salon",
     name: "Salons & barber shops",
-    summary: "Online appointments, service menus and follow-ups that bring clients back.",
+    summary: "A website clients can book from, reminders before every appointment and follow-ups that bring them back.",
     photoLabel: "Salon interior photo",
     pagePhotoLabel: "Salon photo",
     description: "Clients book by message and expect a quick answer. Missed messages become empty chairs.",
@@ -19,7 +19,7 @@ export const topIndustries = [
   {
     id: "dental",
     name: "Dental clinics",
-    summary: "Appointment booking, reminders and answers to patient questions.",
+    summary: "A clinic website, an online appointment system and a Google listing patients can find.",
     photoLabel: "Clinic reception photo",
     pagePhotoLabel: "Clinic photo",
     description:
@@ -34,7 +34,7 @@ export const topIndustries = [
   {
     id: "restaurant",
     name: "Restaurants & cafes",
-    summary: "Table reservations, WhatsApp ordering and digital menus.",
+    summary: "An ordering app, a strong Google Maps listing and quick WhatsApp replies at busy times.",
     photoLabel: "Restaurant photo",
     pagePhotoLabel: "Restaurant photo",
     description: "Guests reserve, order and ask questions at the busiest times of day.",
@@ -64,8 +64,8 @@ export const otherIndustries = [
 ];
 
 export const industriesPage = {
-  heading: "Built for businesses that run on bookings",
-  text: "We focus on businesses where a slow reply means a lost customer. These three come first.",
-  ctaLabel: "Book a consultation for your business",
+  heading: "Digital solutions for the businesses we know best",
+  text: "We build for businesses where customers book, order and come back. These three come first.",
+  ctaLabel: "Get a free quote for your business",
   othersHeading: "We also work with",
 };

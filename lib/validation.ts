@@ -4,7 +4,8 @@ import { form } from "@/content/contact";
 // One schema for the form (browser) and /api/contact (server). Rules from docs/API.md.
 
 export const industries = ["salon", "dental", "restaurant", "gym", "retail", "other"] as const;
-export const services = ["automation", "web-mobile", "marketing-seo", "customer-experience", "not-sure"] as const;
+// Must match the ids in content/services.ts (tests/validation.test.ts checks) and the database check (docs/Database.md).
+export const services = ["website", "mobile-apps", "custom-software", "marketing-seo", "automation", "customer-experience", "not-sure"] as const;
 
 // Turns what people type into digits with the country code, the form WhatsApp links need:
 // "98765 43210", "098765-43210" and "+91 98765 43210" all become "919876543210".

@@ -33,7 +33,7 @@ Saves a consultation request and emails the team.
 | `phone` | string | yes | Spaces, dashes and a leading `+` or `0` are removed; a 10-digit number gets `91` in front. The result must be 10–15 digits and is what gets saved (`919876543210`), ready for `wa.me` links |
 | `email` | string | no | valid email, max 200 chars; `""` counts as not given |
 | `industry` | enum | yes | `salon`, `dental`, `restaurant`, `gym`, `retail`, `other` |
-| `service` | enum | yes | `automation`, `web-mobile`, `marketing-seo`, `customer-experience`, `not-sure` |
+| `service` | enum | yes | `website`, `mobile-apps`, `custom-software`, `marketing-seo`, `automation`, `customer-experience`, `not-sure` (since 2026-12-15) |
 | `message` | string | no | max 1000 chars; blank counts as not given |
 | `consent` | boolean | yes | must be `true` |
 | `sourcePage` | string | no | max 200 chars |

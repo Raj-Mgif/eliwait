@@ -2,15 +2,17 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { form } from "@/content/contact";
 import { hero } from "@/content/home";
+import { services } from "@/content/services";
 import { seo, type PagePath } from "@/content/seo";
 import { consultation, nav, notFound, ui, whatsapp } from "@/content/site";
 
 const pages = ["/", "/solutions", "/industries", "/about", "/contact", "/privacy", "/terms"];
 
-// Clicks before React has hydrated do nothing, so wait for the page's scripts to finish loading.
+// Clicks before React has hydrated do nothing, so wait until React has attached to the header (a client
+// component). Not "networkidle": Chrome can hold repeated background prefetches open for ~30 s on a revisit.
 async function open(page: Page, path: string) {
   await page.goto(path);
-  await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => Object.keys(document.querySelector("header") ?? {}).some((k) => k.startsWith("__react")));
 }
 
 test("1. Home: hero heading and both buttons visible at 360x640", async ({ page }) => {
@@ -108,6 +110,14 @@ test.describe("4. Contact form", () => {
 test("5. /contact?industry=dental preselects Dental clinics", async ({ page }) => {
   await open(page, "/contact?industry=dental");
   await expect(page.getByLabel(form.fields.industry).locator("option:checked")).toHaveText("Dental clinics");
+});
+
+test("5b. Solutions has one anchored section per service, and its button preselects the service", async ({ page }) => {
+  expect(services.map((s) => s.id)).toEqual(["website", "mobile-apps", "custom-software", "marketing-seo", "automation", "customer-experience"]);
+  await open(page, "/solutions#mobile-apps");
+  for (const s of services) await expect(page.locator(`section#${s.id}`).getByRole("heading", { level: 2, name: s.title })).toBeAttached();
+  await page.locator("section#mobile-apps").getByRole("link", { name: consultation.label }).click();
+  await expect(page.getByLabel(form.fields.service).locator("option:checked")).toHaveText(services[1].title);
 });
 
 test("6. WhatsApp button links to wa.me with the prefilled text", async ({ page }) => {

@@ -1,21 +1,22 @@
-// Contact page FAQ. Answers reuse approved copy from Home, About and Terms.
-// Bracketed answers are placeholders until confirmed (docs/Agent.md rule 5).
+// General FAQ, shown on Home and Contact. Each service page has its own in content/services.ts.
+// Answers reuse approved copy from Terms ("agreed in writing") and the service list.
 
 export const faq = [
   {
-    question: "What happens in the free consultation?",
-    answer: "Tell us how you take enquiries and bookings today. We show you where customers are left waiting.",
+    question: "What does ELIWAIT Technologies do?",
+    answer:
+      "We build websites, mobile apps, custom software and digital marketing for growing businesses, and automate the work around them, such as WhatsApp replies and reminders.",
   },
   {
-    question: "Do I need to be good with technology?",
-    answer: "No. We build tools a shop owner can use on day one, without training.",
+    question: "What happens after I ask for a quote?",
+    answer: "We reply on WhatsApp, learn how your business works today and send you a written quote. There's no obligation.",
   },
   {
     question: "Can you work with my existing website?",
-    answer: "[ANSWER: confirm whether you improve, redesign or connect tools to an existing website.]",
+    answer: "Yes. We can redesign your current website or build a new one.",
   },
   {
     question: "How much does it cost?",
-    answer: "The consultation is free. Prices and scope are agreed in writing for each project.",
+    answer: "The quote is free. Prices and scope are agreed in writing for each project.",
   },
 ];

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { isRateLimited } from "@/lib/rate-limit";
-import { leadSchema, normalizePhone } from "@/lib/validation";
+import { form } from "@/content/contact";
+import { services as serviceContent } from "@/content/services";
+import { leadSchema, normalizePhone, services } from "@/lib/validation";
 
 const valid = { name: "Test User", businessName: "Test Salon", phone: "9876543210", industry: "salon", service: "automation", consent: true };
 const errors = (input: object) => {
@@ -14,6 +16,13 @@ describe("leadSchema", () => {
   it.each(["name", "businessName", "phone", "industry", "service"])("fails without %s", (field) => {
     expect(errors({ ...valid, [field]: undefined })).toEqual([field]);
   });
+
+  it("offers the six services plus Not sure yet, matching the content and the schema", () => {
+    expect(form.services.map((o) => o.value)).toEqual([...services]);
+    expect(form.services.slice(0, -1)).toEqual(serviceContent.map((s) => ({ value: s.id, label: s.title })));
+  });
+
+  it("rejects the retired web-mobile service", () => expect(errors({ ...valid, service: "web-mobile" })).toEqual(["service"]));
 
   it("treats empty optional fields as not given", () => {
     const r = leadSchema.parse({ ...valid, email: "", message: "  " });

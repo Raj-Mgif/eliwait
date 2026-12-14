@@ -70,12 +70,12 @@ Poppins from Google Fonts, weights 400, 600 and 700.
 
 | Component | Notes |
 |---|---|
-| Header | Logo left, nav centre, "Book a free consultation" right; becomes a menu button under 1024 px; sticky with a white background |
+| Header | Logo left, nav centre, "Get a free quote" right; becomes a menu button under 1024 px; sticky with a white background |
 | Button, primary | Signal Orange fill, white text, 48 px tall |
 | Button, secondary | Ink outline, Ink text |
 | WhatsApp button | Floating bottom right, 56 px circle, Signal Orange, `aria-label="Chat on WhatsApp"` |
 | Problem → solution card | Problem in Graphite with a strike-through clock icon, solution in Ink with an orange arrow |
-| Service card | Number (01 to 04), title, one line, 5 bullets, "Learn more" link |
+| Service card | Title, one line, up to 5 bullets, "See details" link. Six cards: 3 columns from 1024 px, 2 from 768 px, 1 on phones |
 | Industry card | Photo slot or drawn illustration, name, one line |
 | Step | Big number, title, one sentence (How it works) |
 | CTA band | Ink background, white heading, orange button |
@@ -87,10 +87,10 @@ Poppins from Google Fonts, weights 400, 600 and 700.
 1. Header
 2. Hero: tagline, one-line explanation, two buttons (consultation, WhatsApp), a drawn WhatsApp booking mockup
 3. Problems → solutions (cards)
-4. Four services
+4. Six services
 5. Industries, top three first
-6. How it works: Free consultation → Setup in days → Your business runs on autopilot
-7. Why ELIWAIT
+6. How it works: Discover → Design → Develop → Launch & support (4 columns from 1024 px)
+7. Why ELIWAIT (4 points, 4 columns from 1024 px)
 8. CTA band
 9. Footer
 

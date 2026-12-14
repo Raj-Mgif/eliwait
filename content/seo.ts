@@ -1,41 +1,42 @@
 import { business } from "./site";
 
 // Search titles (under 60 characters) and descriptions (under 155), one per page. tests/seo.test.ts checks
-// the lengths, counting the placeholder city as 11 characters. lastModified feeds the sitemap: update it
-// when a page's content changes.
+// the lengths, counting the placeholder city as 11 characters.
+// lastModified feeds the sitemap: update it when a page's content changes.
 const city = business.city;
 
 export const seo = {
   "/": {
     name: "Home",
-    title: `WhatsApp & Business Automation in ${city} | ELIWAIT`,
-    description: `WhatsApp automation, online booking, websites and local SEO for small businesses in ${city}. Book a free consultation, no obligation.`,
-    lastModified: "2026-12-14",
+    title: `Website Development Company in ${city} | ELIWAIT`,
+    description: `Websites, app development, digital marketing and automation for growing businesses in ${city}. Get a free quote, no obligation.`,
+    lastModified: "2026-12-15",
   },
   "/solutions": {
     name: "Solutions",
-    title: "WhatsApp Chatbot, Booking System & Websites | ELIWAIT",
-    description: `WhatsApp chatbots, appointment booking systems, website development and local SEO services for small businesses in ${city}.`,
-    lastModified: "2026-12-14",
+    title: "Web, App, Software & Marketing Services | ELIWAIT",
+    description:
+      "Website development, mobile apps, custom software, local SEO, WhatsApp automation and CRM for small and medium businesses. Get a free quote.",
+    lastModified: "2026-12-15",
   },
   "/industries": {
     name: "Industries",
     title: "Salon, Dental & Restaurant Booking Systems | ELIWAIT",
     description:
-      "Salon booking systems, dental clinic appointment software and restaurant reservation systems with WhatsApp replies. Also for gyms and shops.",
-    lastModified: "2026-12-14",
+      "Websites, apps, booking systems and marketing for salons, dental clinics and restaurants. Also for gyms, retail and other local businesses.",
+    lastModified: "2026-12-15",
   },
   "/about": {
     name: "About",
     title: `About ELIWAIT Technologies, ${city}`,
-    description: `ELIWAIT Technologies builds simple, affordable technology for small and medium-sized businesses in ${city}, India.`,
-    lastModified: "2026-12-14",
+    description: `ELIWAIT Technologies is a full-service digital solutions company in ${city}: websites, apps, software, marketing and automation.`,
+    lastModified: "2026-12-15",
   },
   "/contact": {
     name: "Contact",
-    title: `Free Consultation: Business Automation in ${city}`,
-    description: `Book a free consultation on business automation in ${city}. Tell us how you take bookings today and we'll reply on WhatsApp.`,
-    lastModified: "2026-12-14",
+    title: `Free Quote & Consultation in ${city} | ELIWAIT`,
+    description: `Get a free quote and consultation for your website, app, marketing or business automation in ${city}. We reply on WhatsApp.`,
+    lastModified: "2026-12-15",
   },
   "/privacy": {
     name: "Privacy Policy",

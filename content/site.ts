@@ -8,12 +8,12 @@ export const nav = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const consultation = { label: "Book a free consultation", href: "/contact" };
+export const consultation = { label: "Get a free quote", href: "/contact" };
 
 export const whatsapp = {
   label: "Chat on WhatsApp",
   floatingLabel: "Chat on WhatsApp",
-  prefill: "Hi ELIWAIT, I'd like a free consultation",
+  prefill: "Hi ELIWAIT, I'd like a free quote",
 };
 
 // Name, phone and city: written once, used by the footer, Contact page and structured data, so they
@@ -36,12 +36,12 @@ export const notFound = {
 };
 
 export const ctaBand = {
-  heading: "Stop losing customers to slow replies.",
-  text: "Book a free consultation and see what we'd automate first for your business.",
+  heading: "Tell us what you need. We won't keep you waiting.",
+  text: "Get a free quote for your website, app, software, marketing or automation. We reply on WhatsApp.",
 };
 
 export const footer = {
-  tagline: "Business automation and digital solutions for small and medium-sized businesses.",
+  tagline: "Websites, mobile apps, software, digital marketing and automation for growing businesses.",
   company: "ELIWAIT Technologies", // same as business.name
   legal: [
     { label: "Privacy Policy", href: "/privacy" },

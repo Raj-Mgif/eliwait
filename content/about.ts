@@ -1,13 +1,14 @@
 // About page copy. Bracketed text is a placeholder until the real story and team are given (docs/Agent.md rule 5).
 
 export const aboutPage = {
-  heading: "Technology that keeps small businesses moving",
-  text: "ELIWAIT Technologies builds simple, affordable technology for small and medium-sized businesses, so their customers never have to wait.",
+  heading: "A full-service digital solutions company for growing businesses",
+  text: "ELIWAIT Technologies builds websites, mobile apps, software and digital marketing that help growing businesses win and keep customers.",
   story: {
     heading: "Our story",
     paragraphs: [
       "[YOUR STORY: why ELIWAIT was started, who started it and the first problem you saw local businesses struggle with.]",
-      "The name says what we do: we take the wait out of running a business, for owners and for their customers.",
+      "Today we cover the whole picture: websites, mobile apps, custom software, digital marketing, automation and customer experience, from one team.",
+      "The name still says how we work: we take the wait out of running a business, for owners and for their customers.",
     ],
   },
   mission: {

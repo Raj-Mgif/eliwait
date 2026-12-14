@@ -5,13 +5,13 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 ## Site-wide
 
 ### F1. Header and navigation
-- Logo (links to Home), links: Solutions, Industries, About, Contact; button "Book a free consultation" → `/contact`.
+- Logo (links to Home), links: Solutions, Industries, About, Contact; button "Get a free quote" → `/contact`.
 - Under 1024 px, links collapse into a menu button that opens a full-screen menu; Escape and the close button shut it.
 - Sticky on scroll; current page is marked with `aria-current="page"`.
 
 ### F2. Floating WhatsApp button
 - Shown bottom right on every page, above other content, 56 px.
-- Opens `https://wa.me/<number>` with the prefilled text "Hi ELIWAIT, I'd like a free consultation".
+- Opens `https://wa.me/<number>` with the prefilled text "Hi ELIWAIT, I'd like a free quote".
 - Opens in a new tab on desktop; on phones, opens the WhatsApp app.
 - Each click is counted as an analytics event `whatsapp_click`.
 
@@ -37,11 +37,11 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 ### F6. Home
 - Sections in the order in `Design.md`.
 - Hero shows the tagline and both buttons above the fold on a 360×640 phone.
-- Problems → solutions shows all 9 pairs from the plan; each card links to its service on `/solutions`.
+- Problems → solutions shows 6 pairs, one per service; each card links to its service on `/solutions`.
 
 ### F7. Solutions
-- Four sections (01–04), each with title, one-line summary, 5 bullets, the problems it solves, and a call to action.
-- Each section has an anchor (`/solutions#automation`, `#web-mobile`, `#marketing-seo`, `#customer-experience`).
+- Six sections, each with title, one-line summary, what we set up, the problems it solves, and a call to action that preselects the service on the form.
+- Each section has an anchor (`/solutions#website`, `#mobile-apps`, `#custom-software`, `#marketing-seo`, `#automation`, `#customer-experience`).
 
 ### F8. Industries
 - Six sections, salons, dental clinics and restaurants first, each with what ELIWAIT sets up and a call to action that preselects the industry on the form (`/contact?industry=salon`).
@@ -53,7 +53,7 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 - Consultation form (F11), WhatsApp button, email link, city, and a short FAQ (4–6 questions).
 
 ### F11. Consultation form
-- Fields: name, business name, phone, email (optional), industry (select), service (select), message (optional), consent checkbox, hidden honeypot.
+- Fields: name, business name, phone, email (optional), industry (select), service (select: the six services plus "Not sure yet"), message (optional), consent checkbox, hidden honeypot.
 - Reads `?industry=` and `?service=` from the URL to preselect.
 - Validates in the browser and on the server with the same Zod schema.
 - Errors appear under each field and are announced to screen readers.

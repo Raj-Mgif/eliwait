@@ -23,7 +23,7 @@ The site stores one thing: consultation requests (leads). Supabase Postgres, one
 Allowed values:
 
 - `industry`: `salon`, `dental`, `restaurant`, `gym`, `retail`, `other`
-- `service`: `automation`, `web-mobile`, `marketing-seo`, `customer-experience`, `not-sure`
+- `service`: `website`, `mobile-apps`, `custom-software`, `marketing-seo`, `automation`, `customer-experience`, `not-sure`. A table created before 2026-12-15 needs `supabase/migrations/20261215_six_services.sql` once: it moves `web-mobile` leads to `website` and replaces the check.
 
 ## SQL
 
@@ -36,7 +36,7 @@ create table public.leads (
   phone text not null check (phone ~ '^[0-9]{10,15}$'),
   email text,
   industry text not null check (industry in ('salon','dental','restaurant','gym','retail','other')),
-  service text not null check (service in ('automation','web-mobile','marketing-seo','customer-experience','not-sure')),
+  service text not null check (service in ('website','mobile-apps','custom-software','marketing-seo','automation','customer-experience','not-sure')),
   message text check (char_length(message) <= 1000),
   source_page text,
   utm_source text,

@@ -9,9 +9,11 @@
 
 ## 1. Summary
 
-ELIWAIT Technologies sets up business automation, websites, local SEO and customer-experience tools for small and medium-sized businesses. The website explains what ELIWAIT does in terms of the problems a business owner already has, then turns visitors into consultation requests.
+ELIWAIT Technologies is a full-service digital solutions company. The website explains what ELIWAIT does in terms of the problems a business owner already has, then turns visitors into quote requests.
 
-**Tagline (recommended):** Your customers stop waiting. Your business keeps moving.
+**Positioning (2026-12-15):** ELIWAIT Technologies builds websites, mobile apps, software and digital marketing that help growing businesses win and keep customers.
+
+**Secondary message:** "no more waiting" (speed, quick replies, fast delivery). The approved design and page structure are unchanged; only the copy moved to the new positioning.
 
 ## 2. Problem
 
@@ -41,20 +43,24 @@ Most visitors arrive on a phone, often from WhatsApp, Instagram or Google Maps.
 
 ## 5. Services shown on the site
 
-1. **Business Automation:** WhatsApp automation and chatbots, appointment and reservation management, automated reminders, enquiry management, lead capture and follow-ups.
-2. **Web & Mobile Development:** business websites, website redesign, custom web apps, Android and iOS apps, booking and management systems.
-3. **Digital Marketing & Local SEO** (to be confirmed): Google Business Profile, local SEO and Maps visibility, social media, Google and Meta ads, monthly reports.
-4. **Customer Experience Solutions:** CRM, feedback and review collection, customer support tools, loyalty and retention, custom integrations.
+Six services with equal weight, in this order (split on 2026-12-15 from the earlier four; nothing new added). Each is one section on `/solutions` with its own anchor.
+
+1. **Website Development** (`#website`): business websites, website redesign, landing pages.
+2. **Mobile App Development** (`#mobile-apps`): Android and iOS apps.
+3. **Custom Software & Web Applications** (`#custom-software`): custom web apps, booking and management systems, business integrations.
+4. **Digital Marketing & Local SEO** (`#marketing-seo`): Google Business Profile, local SEO and Maps visibility, social media, Google and Meta ads, monthly reports.
+5. **Business Automation** (`#automation`): WhatsApp automation and chatbots, reminders and notifications, enquiry and lead management.
+6. **CRM & Customer Experience** (`#customer-experience`): customer management, feedback and reviews, support tools, loyalty and retention.
 
 ## 6. Scope: Phase 1 pages
 
 | Page | Purpose |
 |---|---|
 | Home | Value proposition, problems → solutions, services, industries, how it works, why ELIWAIT, call to action |
-| Solutions | The four services in detail |
+| Solutions | The six services in detail |
 | Industries | One section per industry, top three first |
 | About | Story, mission, vision, approach |
-| Contact | Consultation form, WhatsApp, email, location, FAQ |
+| Contact | Quote form, WhatsApp, email, location, FAQ |
 | Privacy Policy | How form and WhatsApp data is used |
 | Terms | Website terms of use |
 
