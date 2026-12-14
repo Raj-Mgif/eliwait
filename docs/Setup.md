@@ -13,9 +13,10 @@
 npx create-next-app@latest eliwait-website --typescript --tailwind --eslint --app --src-dir=false --import-alias "@/*"
 cd eliwait-website
 npm install @supabase/supabase-js resend zod
-npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom @playwright/test
-npx playwright install --with-deps chromium
+npm install -D vitest @testing-library/react @testing-library/jest-dom jsdom @playwright/test @axe-core/playwright
 ```
+
+The end-to-end tests drive the installed Google Chrome (`channel: "chrome"` in `playwright.config.ts`), so no Playwright browser download is needed. Without Chrome, run `npx playwright install chrome`.
 
 Copy the logo suite files (`ELIWAIT-Technologies-logo-suite.zip`) into `public/brand/`, and the favicons into `app/` (`favicon.ico`, `icon.png`, `apple-icon.png`).
 

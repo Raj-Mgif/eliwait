@@ -1,3 +1,4 @@
 import { defineConfig } from "vitest/config";
 
-export default defineConfig({ resolve: { tsconfigPaths: true } });
+// e2e/ holds Playwright specs; Vitest runs only the unit and route tests.
+export default defineConfig({ resolve: { tsconfigPaths: true }, test: { include: ["tests/**/*.test.ts"] } });

@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { form } from "@/content/contact";
 import { whatsapp } from "@/content/site";
+import { fieldErrors, leadSchema } from "@/lib/validation";
 import { whatsappHref } from "@/lib/whatsapp";
 import { Button, buttonClass } from "./Button";
 
@@ -34,34 +35,44 @@ export function ContactForm({ industry = "", service = "", utmSource }: { indust
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const formEl = e.currentTarget;
+    const data = new FormData(formEl);
     const text = (key: string) => String(data.get(key) ?? "").trim();
+    const payload = {
+      name: text("name"),
+      businessName: text("businessName"),
+      phone: text("phone"),
+      email: text("email"),
+      industry: text("industry"),
+      service: text("service"),
+      message: text("message"),
+      consent: data.get("consent") === "on",
+      sourcePage: "/contact",
+      utmSource,
+      company: text("company"),
+    };
+    // Errors show under their fields; focus moves to the first one so screen readers read it out.
+    const showErrors = (fields: Record<string, string>) => {
+      setErrors(fields);
+      setStatus("idle");
+      (formEl.elements.namedItem(Object.keys(fields)[0]) as HTMLElement | null)?.focus();
+    };
+
+    // Same schema as the server (docs/Feature.md F11), so most mistakes never leave the browser.
+    const parsed = leadSchema.safeParse(payload);
+    if (!parsed.success) return showErrors(fieldErrors(parsed.error));
+
     setStatus("sending");
     setErrors({});
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: text("name"),
-          businessName: text("businessName"),
-          phone: text("phone"),
-          email: text("email") || undefined,
-          industry: text("industry"),
-          service: text("service"),
-          message: text("message") || undefined,
-          consent: data.get("consent") === "on",
-          sourcePage: "/contact",
-          utmSource,
-          company: text("company"),
-        }),
+        body: JSON.stringify(payload),
       });
       if (res.ok) return setStatus("success");
       const body = await res.json().catch(() => null);
-      if (res.status === 400 && body?.fields) {
-        setErrors(body.fields);
-        return setStatus("idle");
-      }
+      if (res.status === 400 && body?.fields) return showErrors(body.fields);
       setStatus("error");
     } catch {
       setStatus("error");
@@ -100,7 +111,7 @@ export function ContactForm({ industry = "", service = "", utmSource }: { indust
 
   return (
     // method="post": if the script hasn't loaded yet, a submit must never put personal data in the URL.
-    <form onSubmit={onSubmit} method="post" action="/api/contact" className="flex flex-col gap-5">
+    <form onSubmit={onSubmit} method="post" action="/api/contact" noValidate className="flex flex-col gap-5">
       <h2 className="text-2xl lg:text-[28px]">{form.heading}</h2>
       <div className="grid gap-5 sm:grid-cols-2">
         {field("name", form.fields.name, <input id="name" name="name" required minLength={2} maxLength={80} autoComplete="name" className={inputClass} {...aria("name")} />)}
@@ -117,7 +128,6 @@ export function ContactForm({ industry = "", service = "", utmSource }: { indust
             name="phone"
             type="tel"
             required
-            pattern="\+?[0-9 \-]{10,20}"
             placeholder={form.fields.phonePlaceholder}
             autoComplete="tel"
             className={inputClass}

@@ -59,7 +59,7 @@
 
 ```bash
 npm test             # unit + API
-npm run test:e2e     # end-to-end (starts the dev server)
+npm run test:e2e     # end-to-end: starts the dev server on port 3200, runs e2e/ in mobile and desktop Chrome
 ```
 
 Tests run on every pull request before merging into `main`.
