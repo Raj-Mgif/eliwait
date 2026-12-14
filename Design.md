@@ -1,0 +1,108 @@
+# Design: ELIWAIT Technologies website
+
+The site uses the finished ELIWAIT logo suite and colour theme without changes. Source of truth: the "ELIWAIT logo concepts" design canvas (concept 9, colour theme and logo suite boards).
+
+## Brand idea
+
+ELIWAIT ends the wait. The logo shows it: the **e** is a clock and the **a** is a loading spinner. On the site, Signal Orange means "speed, time, action" and is used for nothing else.
+
+## Logo
+
+| Asset | File | Use |
+|---|---|---|
+| Primary logo | `ELIWAIT-Technologies-primary-light.svg` / `-dark.svg` | Header, footer, documents |
+| Alternate logo | `ELIWAIT-Technologies-alternate-light.svg` / `-dark.svg` | Square spaces, social profiles, splash screens |
+| Favicon | `favicon.ico`, `favicon-32.png`, `favicon-180.png` (Apple), `favicon-192.png` (Android) | Browser tab, home-screen icon |
+
+Final logo: concept 9, the all-lowercase "eliwait" wordmark with the clock e and spinner a (locked on the design canvas).
+
+### Approved colour combinations
+
+| Name | Background | Logo | Accent (clock hand, spinner) |
+|---|---|---|---|
+| Primary | Paper #FFFFFF | Ink #111111 | Signal Orange #FF4D17 |
+| Dark mode | Ink #111111 | Paper #FFFFFF | Signal Orange #FF4D17 |
+| Bold | Signal Orange #FF4D17 | Paper #FFFFFF | Ink #111111 |
+| Soft | Warm Mist #F5F1EB | Ink #111111 | Signal Orange #FF4D17 |
+
+Rules: keep clear space at least as wide as the clock e around the logo. Minimum width 120 px for the primary logo; below that, use the favicon icon. Never stretch, recolour, outline or rotate it.
+
+## Colour tokens
+
+| Token | Hex | Use |
+|---|---|---|
+| `ink` | #111111 | Headings, logo, dark sections |
+| `signal` | #FF4D17 | Primary buttons, WhatsApp button, spinner, highlights about speed |
+| `paper` | #FFFFFF | Main background |
+| `mist` | #F5F1EB | Alternate section background |
+| `ember` | #C2360A | Orange text and links on light backgrounds |
+| `peach` | #FFE3D6 | Tags, soft highlights |
+| `graphite` | #4A4A4A | Body text |
+| `line` | #E6E1D8 | Borders and dividers |
+
+Balance: about 60% Paper or Mist, 30% Ink, 10% Signal Orange.
+Contrast: white text on Signal Orange only at 18 px bold or larger. For small orange text, use Ember.
+
+## Typography
+
+Poppins from Google Fonts, weights 400, 600 and 700.
+
+| Style | Size (mobile / desktop) | Weight | Line height |
+|---|---|---|---|
+| Display (hero) | 40 / 64 px | 700 | 1.1 |
+| H2 | 30 / 44 px | 700 | 1.15 |
+| H3 | 20 / 24 px | 600 | 1.3 |
+| Body | 16 / 18 px | 400 | 1.6 |
+| Small / labels | 14 px | 500 | 1.4 |
+| Eyebrow | 13 px, uppercase, +0.12em tracking | 600 | 1.2 |
+
+## Layout
+
+- Container max width 1200 px, side padding 20 px (mobile) and 32 px (desktop).
+- 8 px spacing scale: 8, 16, 24, 32, 48, 64, 96, 128.
+- Section padding: 64 px mobile, 112 px desktop.
+- Radius: 12 px for inputs, 20 px for cards, 999 px for buttons and tags.
+- Breakpoints: 640, 768, 1024, 1280 px.
+
+## Components
+
+| Component | Notes |
+|---|---|
+| Header | Logo left, nav centre, "Book a free consultation" right; becomes a menu button under 1024 px; sticky with a white background |
+| Button, primary | Signal Orange fill, white text, 48 px tall |
+| Button, secondary | Ink outline, Ink text |
+| WhatsApp button | Floating bottom right, 56 px circle, Signal Orange, `aria-label="Chat on WhatsApp"` |
+| Problem → solution card | Problem in Graphite with a strike-through clock icon, solution in Ink with an orange arrow |
+| Service card | Number (01 to 04), title, one line, 5 bullets, "Learn more" link |
+| Industry card | Photo slot or drawn illustration, name, one line |
+| Step | Big number, title, one sentence (How it works) |
+| CTA band | Ink background, white heading, orange button |
+| Form field | Label above, 48 px tall, 12 px radius, error text in Ember below |
+| Footer | Ink background, alternate logo, pages, contact details, social links, legal links |
+
+## Home page, top to bottom
+
+1. Header
+2. Hero: tagline, one-line explanation, two buttons (consultation, WhatsApp), a drawn WhatsApp booking mockup
+3. Problems → solutions (cards)
+4. Four services
+5. Industries, top three first
+6. How it works: Free consultation → Setup in days → Your business runs on autopilot
+7. Why ELIWAIT
+8. CTA band
+9. Footer
+
+## Imagery
+
+- Phase 1: drawn product mockups in code (WhatsApp chat, booking screen, reminder, Google Maps listing), in brand colours.
+- Real photos go in fixed-ratio slots (4:3 for industries, 1:1 for team).
+- No stock photos that show other brands.
+- No emoji, gradients or decorative blobs.
+
+## Motion
+
+The spinner a in the header logo turns once on page load (800 ms). Cards fade up 16 px on scroll (300 ms). All motion is switched off for `prefers-reduced-motion`.
+
+## Accessibility
+
+Real `<button>` and `<a>` elements, visible focus ring (2 px Signal Orange), labels on every input, alt text on every image, `lang="en"`, skip-to-content link.

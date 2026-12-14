@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Brand tokens from Design.md. Signal Orange is for actions and speed only. */
+@theme {
+  --color-ink: #111111;
+  --color-signal: #ff4d17;
+  --color-paper: #ffffff;
+  --color-mist: #f5f1eb;
+  --color-ember: #c2360a;
+  --color-peach: #ffe3d6;
+  --color-graphite: #4a4a4a;
+  --color-line: #e6e1d8;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-graphite);
+}
