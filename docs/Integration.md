@@ -42,7 +42,7 @@ export const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPA
 
 - `lib/email.ts` sends one email per lead to `LEAD_NOTIFY_EMAIL`.
 - Subject: `New lead: <business name> (<industry>)`.
-- Body: every form field, plus a one-tap WhatsApp link to the lead's number.
+- Body: every form field, plus a one-tap WhatsApp link to the lead's number. Plain text only (`text`, not `html`): the body contains form input, and HTML would let a visitor plant links in the team's inbox.
 - The sending domain must be verified (SPF and DKIM records) or emails go to spam.
 
 ## Vercel Web Analytics

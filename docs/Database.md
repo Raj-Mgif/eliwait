@@ -10,7 +10,7 @@ The site stores one thing: consultation requests (leads). Supabase Postgres, one
 | `created_at` | `timestamptz` | not null, default `now()` | |
 | `name` | `text` | not null, 2–80 chars | |
 | `business_name` | `text` | not null, 2–120 chars | |
-| `phone` | `text` | not null, 10–15 digits, may start with + | Used for WhatsApp follow-up |
+| `phone` | `text` | not null, 10–15 digits with country code, no `+` | Ready for `https://wa.me/<phone>` |
 | `email` | `text` | nullable, valid email | |
 | `industry` | `text` | not null, one of the values below | |
 | `service` | `text` | not null, one of the values below | |
@@ -33,7 +33,7 @@ create table public.leads (
   created_at timestamptz not null default now(),
   name text not null check (char_length(name) between 2 and 80),
   business_name text not null check (char_length(business_name) between 2 and 120),
-  phone text not null check (phone ~ '^\+?[0-9]{10,15}$'),
+  phone text not null check (phone ~ '^[0-9]{10,15}$'),
   email text,
   industry text not null check (industry in ('salon','dental','restaurant','gym','retail','other')),
   service text not null check (service in ('automation','web-mobile','marketing-seo','customer-experience','not-sure')),
@@ -54,7 +54,13 @@ Row level security is on with **no policies**, so the public `anon` key can do n
 
 ## Data handling
 
-- Leads are kept for 24 months, then deleted (monthly manual check or a scheduled SQL job).
+- Leads are kept for 24 months after the form is sent, then deleted by this scheduled job (enable the `pg_cron` extension first):
+
+  ```sql
+  select cron.schedule('delete-old-leads', '0 3 * * *',
+    $$delete from public.leads where created_at < now() - interval '24 months'$$);
+  ```
+
 - A visitor can ask for their data to be deleted through the email on the Privacy Policy page.
 - Never log phone numbers or emails in server logs.
 - Team members view leads in the Supabase dashboard (table editor), or export to CSV.

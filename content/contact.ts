@@ -36,6 +36,16 @@ export const form = {
   sending: "Sending…",
   success: "Thanks, we'll reply on WhatsApp within one working day.",
   error: "We couldn't send your request. Please try again, or message us on WhatsApp.",
+  errors: {
+    name: "Enter your name (2 to 80 characters)",
+    businessName: "Enter your business name (2 to 120 characters)",
+    phone: "Enter a valid phone number",
+    email: "Enter a valid email, or leave it empty",
+    industry: "Choose your industry",
+    service: "Choose what you need",
+    message: "Keep your message under 1000 characters",
+    consent: "Tick the box so we can contact you",
+  },
   industries: [...topIndustries, ...otherIndustries].map((i) => ({ value: i.id, label: i.name })),
   services: [
     ...services.map((s) => ({ value: s.id, label: s.title })),

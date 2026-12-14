@@ -22,7 +22,7 @@ export const privacy = {
       heading: "Where it's stored",
       text: "Form submissions are stored securely with our database provider and emailed to our team.",
     },
-    { heading: "How long we keep it", text: "Up to 24 months after your last contact with us, then we delete it." },
+    { heading: "How long we keep it", text: "Up to 24 months after you send the form, then we delete it." },
     {
       heading: "Your rights",
       text: `You can ask to see, correct or delete your data at any time by emailing ${contact.email}.`,

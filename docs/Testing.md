@@ -27,7 +27,7 @@
 | Valid lead | 200, one insert, one email |
 | Honeypot filled | 200, no insert, no email |
 | Invalid phone | 400 with `fields.phone` |
-| GET request | 405 |
+| GET request | 405 (Next.js does this; checked with `curl`, not Vitest) |
 | 6th request from one IP | 429 |
 | Supabase insert fails | 500, no email |
 | Email fails after insert | 200, error logged without personal data |

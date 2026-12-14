@@ -30,14 +30,14 @@ Saves a consultation request and emails the team.
 |---|---|---|---|
 | `name` | string | yes | 2–80 chars |
 | `businessName` | string | yes | 2–120 chars |
-| `phone` | string | yes | `^\+?[0-9]{10,15}$` after removing spaces and dashes |
-| `email` | string | no | valid email |
+| `phone` | string | yes | Spaces, dashes and a leading `+` or `0` are removed; a 10-digit number gets `91` in front. The result must be 10–15 digits and is what gets saved (`919876543210`), ready for `wa.me` links |
+| `email` | string | no | valid email, max 200 chars; `""` counts as not given |
 | `industry` | enum | yes | `salon`, `dental`, `restaurant`, `gym`, `retail`, `other` |
 | `service` | enum | yes | `automation`, `web-mobile`, `marketing-seo`, `customer-experience`, `not-sure` |
-| `message` | string | no | max 1000 chars |
+| `message` | string | no | max 1000 chars; blank counts as not given |
 | `consent` | boolean | yes | must be `true` |
-| `sourcePage` | string | no | |
-| `utmSource` | string | no | |
+| `sourcePage` | string | no | max 200 chars |
+| `utmSource` | string | no | max 200 chars |
 | `company` | string | no | **Honeypot.** Hidden from people; if filled, the request is treated as spam |
 
 ### Responses
@@ -45,22 +45,21 @@ Saves a consultation request and emails the team.
 | Status | Body | When |
 |---|---|---|
 | 200 | `{ "ok": true }` | Lead saved (also returned for honeypot spam, so bots learn nothing) |
-| 400 | `{ "ok": false, "error": "validation", "fields": { "phone": "Enter a valid phone number" } }` | Invalid input |
-| 405 | `{ "ok": false, "error": "method_not_allowed" }` | Not a POST |
-| 429 | `{ "ok": false, "error": "rate_limited" }` | More than 5 requests from one IP in 10 minutes |
+| 400 | `{ "ok": false, "error": "validation", "fields": { "phone": "Enter a valid phone number" } }` | Invalid input or a body that isn't JSON. Messages come from `content/contact.ts` |
+| 405 | Empty body (sent by Next.js) | Not a POST: the route only exports `POST` |
+| 429 | `{ "ok": false, "error": "rate_limited" }` | More than 5 requests from one IP in 10 minutes. Counted in memory per server instance: see `lib/rate-limit.ts` |
 | 500 | `{ "ok": false, "error": "server" }` | Database insert failed |
 
-If the database insert succeeds and the email fails, the response is still 200. The email failure is logged without personal data.
+If the database insert succeeds and the email fails, the response is still 200. The email failure is logged without personal data. The email is plain text, never HTML, because it contains form input.
 
 ### Steps inside the handler
 
-1. Reject anything but POST.
-2. Rate limit by IP.
-3. If `company` is filled, return 200 and stop.
-4. Validate with the shared Zod schema in `lib/validation.ts`.
-5. Insert into `leads` (Supabase, service role key).
-6. Send the "New lead" email with Resend.
-7. Return `{ ok: true }`.
+1. Rate limit by IP (Next.js has already rejected anything but POST).
+2. If `company` is filled, return 200 and stop.
+3. Validate with the shared Zod schema in `lib/validation.ts`.
+4. Insert into `leads` (Supabase, service role key).
+5. Send the "New lead" email with Resend.
+6. Return `{ ok: true }`.
 
 ### Example
 
