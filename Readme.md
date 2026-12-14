@@ -38,18 +38,18 @@ Home · Solutions · Industries · About · Contact · Privacy Policy · Terms
 
 | File | Contents |
 |---|---|
-| [prd.md](prd.md) | Product requirements: goals, users, scope |
-| [Feature.md](Feature.md) | Every feature with acceptance criteria |
-| [Design.md](Design.md) | Brand, colours, type, components, page layouts |
-| [Architecture.md](Architecture.md) | Stack, structure and key decisions |
-| [Database.md](Database.md) | The `leads` table |
-| [API.md](API.md) | The `/api/contact` endpoint |
-| [Integration.md](Integration.md) | WhatsApp, Supabase, Resend, analytics, Search Console |
-| [Setup.md](Setup.md) | Local setup, environment variables, deployment |
-| [Plan.md](Plan.md) | Build phases and milestones |
-| [Testing.md](Testing.md) | What to test and how |
-| [Debugging.md](Debugging.md) | Common problems and fixes |
-| [Agent.md](Agent.md) | Rules for AI coding agents |
+| [prd.md](docs/prd.md) | Product requirements: goals, users, scope |
+| [Feature.md](docs/Feature.md) | Every feature with acceptance criteria |
+| [Design.md](docs/Design.md) | Brand, colours, type, components, page layouts |
+| [Architecture.md](docs/Architecture.md) | Stack, structure and key decisions |
+| [Database.md](docs/Database.md) | The `leads` table |
+| [API.md](docs/API.md) | The `/api/contact` endpoint |
+| [Integration.md](docs/Integration.md) | WhatsApp, Supabase, Resend, analytics, Search Console |
+| [Setup.md](docs/Setup.md) | Local setup, environment variables, deployment |
+| [Plan.md](docs/Plan.md) | Build phases and milestones |
+| [Testing.md](docs/Testing.md) | What to test and how |
+| [Debugging.md](docs/Debugging.md) | Common problems and fixes |
+| [Agent.md](docs/Agent.md) | Rules for AI coding agents |
 
 ## Changelog
 
@@ -57,6 +57,7 @@ Every change to the project is recorded here, and the affected docs are updated 
 
 | Date | Change | Docs updated |
 |---|---|---|
+| 2026-12-14 | Docs moved to `docs/`, design screenshots to `design/`, `docs/Agent.md` copied to `CLAUDE.md` | Readme.md, CLAUDE.md |
 | 2026-12-14 | Project scaffolded: Next.js 16.5, Tailwind 4, brand colour and font tokens, package scripts, `.env.example` | Architecture.md, Setup.md, Readme.md |
 | 2026-12-14 | Logo finalised: concept 9 (clock e + spinner a, lowercase), locked | Design.md |
 | 2026-12-14 | Colour theme set; Soft combination uses a Signal Orange accent | Design.md |
@@ -66,7 +67,7 @@ Every change to the project is recorded here, and the affected docs are updated 
 
 ## Deployment
 
-Pushing to `main` deploys to production on Vercel. Pull requests get preview URLs. See [Setup.md](Setup.md).
+Pushing to `main` deploys to production on Vercel. Pull requests get preview URLs. See [Setup.md](docs/Setup.md).
 
 ## License
 
