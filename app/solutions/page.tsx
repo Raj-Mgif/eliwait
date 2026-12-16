@@ -17,7 +17,7 @@ export default function SolutionsPage() {
           key={s.id}
           id={s.id}
           aria-labelledby={`${s.id}-heading`}
-          className={`scroll-mt-[72px] py-16 lg:py-20 ${i % 2 === 0 ? "bg-mist" : ""}`}
+          className={`py-16 lg:py-20 ${i % 2 === 0 ? "bg-mist" : ""}`}
         >
           <div className="wrap grid gap-10 lg:grid-cols-[1.45fr_1fr_1fr] lg:gap-14">
             <div>

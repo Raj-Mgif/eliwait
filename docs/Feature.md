@@ -5,7 +5,7 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 ## Site-wide
 
 ### F1. Header and navigation
-- Logo (links to Home), links: Solutions, Industries, About, Contact; button "Get a free quote" → `/contact`.
+- Logo (links to Home), links: Solutions, Industries, Our work, About, Contact; button "Get a free quote" → `/contact`.
 - Under 1024 px, links collapse into a menu button that opens a full-screen menu; Escape and the close button shut it.
 - Sticky on scroll; current page is marked with `aria-current="page"`.
 
@@ -36,7 +36,8 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 
 ### F6. Home
 - Sections in the order in `Design.md`.
-- Hero shows the tagline and both buttons above the fold on a 360×640 phone.
+- Hero shows the headline and both buttons above the fold on a 360×640 phone.
+- Hero mosaic: decorative, CSS-only motion, pauses on hover, still with reduced motion (see `Design.md`).
 - Problems → solutions shows 6 pairs, one per service; each card links to its service on `/solutions`.
 
 ### F7. Solutions
@@ -67,11 +68,20 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 ### F13. 404 page
 - Brand-styled "Page not found" with links to Home and Contact (`app/not-found.tsx`). Returns status 404 with a noindex tag.
 
+### F14. Our work (`/work`)
+- Hero, the featured project (Splitmate, with a coded app mockup) and client feedback. All copy is in `content/work.ts`.
+- "Visit project" stays hidden until `featured.visit.url` is a real `https://` address.
+- Testimonials marked `isSample: true` show only in development and previews, with a "Sample" tag. Production (`VERCEL_ENV=production`) shows real ones only; with none, the whole feedback section is left out (`lib/testimonials.ts`). Never invent client names.
+- From 1024 px with a mouse, the cards move left to right in a 40 s loop, in CSS only. They stop while the cursor is over the row or a card has focus; keyboard focus also brings the focused button on screen.
+- On smaller screens, touch devices and with reduced motion, the row is a still list to swipe or scroll.
+- The second copy of the cards (needed for the loop) is hidden from screen readers and Tab.
+- Structured data: BreadcrumbList only, no Review or rating.
+
 ## Phase 2 and later (not built now)
 
 | Feature | Phase |
 |---|---|
-| Our Work / Case Studies | 2 |
+| Case studies (detail pages for Our work) | 2 |
 | Client testimonials and Google reviews | 2 |
 | Industry landing pages for ads | 3 |
 | Blog | 3 |

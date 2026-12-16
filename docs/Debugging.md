@@ -44,7 +44,7 @@ Use `next/font/google` in `app/layout.tsx`, not a `<link>` to Google Fonts. Appl
 
 ### Lighthouse performance is low
 - Use `next/image` with `width`, `height` and `priority` on the hero image only.
-- Keep the hero mockup as SVG or CSS, not a large PNG.
+- Keep the hero mosaic tiles as HTML and SVG; only the three photo slots are images.
 - Check that no client-side library was added to every page.
 
 ### Pages aren't showing on Google

@@ -42,6 +42,9 @@
 6. WhatsApp button `href` starts with `https://wa.me/` and contains the prefilled text.
 7. Unknown URL shows the 404 page.
 8. axe finds no serious or critical violations on each page.
+9. Each page has one h1, a canonical URL and valid JSON-LD.
+10. Our work: loads at 360 px, the nav link is current, duplicate cards can't be focused, the row stops on hover and focus, and stays still with reduced motion.
+11. Home hero: the headline reads as one sentence; the mosaic is hidden from screen readers, can't be focused and loops without a seam; nothing animates with reduced motion.
 
 ## Manual launch checklist
 

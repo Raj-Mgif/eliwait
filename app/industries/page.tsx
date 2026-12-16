@@ -15,7 +15,7 @@ export default function IndustriesPage() {
 
       <section className="wrap grid gap-12 pb-16 md:grid-cols-3 md:gap-8 lg:pb-24">
         {topIndustries.map((ind) => (
-          <article key={ind.id} id={ind.id} className="scroll-mt-[72px]">
+          <article key={ind.id} id={ind.id}>
             {/* Photo slot, 4:3 (docs/Design.md). Placeholder until real photos arrive. */}
             <div className="flex aspect-[4/3] items-center justify-center rounded-[20px] bg-line text-sm">{ind.pagePhotoLabel}</div>
             <h2 className="mt-6 text-2xl lg:text-[28px]">{ind.name}</h2>
@@ -41,7 +41,7 @@ export default function IndustriesPage() {
           <h2>{industriesPage.othersHeading}</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {otherIndustries.map((ind) => (
-              <article key={ind.id} id={ind.id} className="scroll-mt-[72px] rounded-[20px] bg-paper p-7">
+              <article key={ind.id} id={ind.id} className="rounded-[20px] bg-paper p-7">
                 <h3 className="text-xl lg:text-[22px]">{ind.name}</h3>
                 <p className="mt-3 text-base">{ind.description}</p>
                 <ul className="mt-4 list-disc space-y-1.5 pl-5 text-base text-ink">

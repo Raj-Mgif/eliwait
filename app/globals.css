@@ -14,6 +14,45 @@
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Client feedback (/work) moves by itself only on large screens with a mouse and no reduced-motion setting. */
+@custom-variant marquee {
+  @media (width >= 64rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Two identical copies side by side: moving by half the track loops without a seam. */
+@utility marquee-track {
+  @variant marquee {
+    animation: marquee 40s linear infinite;
+    &:hover,
+    &:focus-within {
+      animation-play-state: paused;
+    }
+    /* Keyboard focus: also line up the end of the first copy, where its button is, with the screen's right edge,
+       or the focused button could be off screen. */
+    &:has(:focus-visible) {
+      animation-name: none;
+      transform: translateX(calc(100vw - 50%));
+    }
+  }
+}
+
 /* 1200 px content width, 20 px side padding on phones, 32 px from 1024 px. */
 @utility wrap {
   width: 100%;
@@ -42,5 +81,190 @@
   :focus-visible {
     outline: 2px solid var(--color-signal);
     outline-offset: 2px;
+  }
+  /* Keyboard focus never lands under the sticky header or the floating WhatsApp button (WCAG 2.2). */
+  html {
+    scroll-padding-top: 88px;
+    scroll-padding-bottom: 96px;
+  }
+  /* Tailwind 4 resets buttons to the default cursor. */
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* ---- Home hero mosaic ----
+   Columns 1 and 3 sit 86 px lower and column 2 sits 12 px higher (40% of that under 1024 px). The offset is a
+   position inside the loop, not a margin: a margin would leave a hole at the top and jump on every loop. */
+.hero-mosaic {
+  --lower: 34px;
+  --higher: 5px;
+  --phase-lower: -30.39s;
+  --phase-higher: -31.77s;
+  @media (width >= 64rem) {
+    --lower: 86px;
+    --higher: 12px;
+    --phase-lower: -29.9s;
+    --phase-higher: -31.71s;
+  }
+}
+/* Still positions, used with reduced motion. They match the first frame of the loop. */
+.hero-track {
+  display: flow-root; /* counts the last tile's margin, so half the track is exactly one set of tiles */
+  transform: translate3d(0, calc(-50% + var(--lower)), 0);
+}
+.c2 .hero-track {
+  transform: translate3d(0, calc(-1 * var(--higher)), 0);
+}
+
+/* Headline lines: the outer span clips, the inner one slides up. The extra space keeps g, p and y from being cut. */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hero-line > span {
+  display: block;
+}
+
+@keyframes colDown {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+@keyframes colUp {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes headerIn {
+  from {
+    transform: translateY(calc(-100% - 48px));
+  }
+}
+@keyframes lineIn {
+  from {
+    transform: translateY(110%);
+  }
+}
+/* Fade in while moving from --from to the normal position. */
+@keyframes shiftIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from));
+  }
+}
+@keyframes navIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* All motion lives in this block, so reduced motion shows the finished page at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-track {
+    animation: colDown 32s linear var(--phase-lower) infinite;
+    will-change: transform;
+  }
+  .c2 .hero-track {
+    animation: colUp 32s linear var(--phase-higher) infinite;
+  }
+  .hero-mosaic:hover .hero-track {
+    animation-play-state: paused;
+  }
+  .hero-column {
+    --from: 8%;
+    animation: shiftIn 2100ms var(--ease-quint) 150ms both;
+  }
+  .hero-column.c2 {
+    animation-delay: 250ms;
+  }
+  .hero-column.c3 {
+    animation-delay: 350ms;
+  }
+
+  /* "backwards", not "both": a transform animation that stays applied would trap the full-screen mobile menu
+     (position: fixed) inside the header. */
+  .intro-header {
+    animation: headerIn 950ms var(--ease-expo) backwards;
+  }
+  .intro-bar .intro-logo {
+    --from: -10px;
+    animation: shiftIn 600ms var(--ease-quart) 250ms both;
+  }
+  .intro-nav > li,
+  .intro-action {
+    --from: -8px;
+    animation: shiftIn 500ms var(--ease-quart) 320ms both;
+  }
+  .intro-nav > li:nth-child(2) {
+    animation-delay: 380ms;
+  }
+  .intro-nav > li:nth-child(3) {
+    animation-delay: 440ms;
+  }
+  .intro-nav > li:nth-child(4) {
+    animation-delay: 500ms;
+  }
+  .intro-nav > li:nth-child(n + 5) {
+    animation-delay: 560ms;
+  }
+  .intro-action {
+    animation-delay: 620ms;
+  }
+
+  /* Mobile menu: it mounts on every open, so this restarts each time. */
+  .menu-items li,
+  .menu-items > div {
+    animation: navIn 420ms var(--ease-quart) both;
+  }
+  .menu-items li:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .menu-items li:nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .menu-items li:nth-child(4) {
+    animation-delay: 150ms;
+  }
+  .menu-items li:nth-child(n + 5) {
+    animation-delay: 200ms;
+  }
+  .menu-items > div {
+    animation-delay: 250ms;
+  }
+
+  .hero-line > span {
+    animation: lineIn 1000ms var(--ease-expo) 300ms both;
+  }
+  .hero-line:nth-child(2) > span {
+    animation-delay: 385ms;
+  }
+  .hero-line:nth-child(3) > span {
+    animation-delay: 470ms;
+  }
+  .hero-line:nth-child(4) > span {
+    animation-delay: 555ms;
+  }
+  .hero-text {
+    --from: 14px;
+    animation: shiftIn 800ms var(--ease-quart) 650ms both;
+  }
+  .hero-buttons > * {
+    --from: 12px;
+    animation: shiftIn 700ms var(--ease-quart) 780ms both;
+  }
+  .hero-buttons > :nth-child(2) {
+    animation-delay: 860ms;
   }
 }

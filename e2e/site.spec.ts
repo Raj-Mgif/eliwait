@@ -5,8 +5,9 @@ import { hero } from "@/content/home";
 import { services } from "@/content/services";
 import { seo, type PagePath } from "@/content/seo";
 import { consultation, nav, notFound, ui, whatsapp } from "@/content/site";
+import { featured, feedback, testimonials, workHero } from "@/content/work";
 
-const pages = ["/", "/solutions", "/industries", "/about", "/contact", "/privacy", "/terms"];
+const pages = ["/", "/solutions", "/industries", "/work", "/about", "/contact", "/privacy", "/terms"];
 
 // Clicks before React has hydrated do nothing, so wait until React has attached to the header (a client
 // component). Not "networkidle": Chrome can hold repeated background prefetches open for ~30 s on a revisit.
@@ -32,6 +33,14 @@ test("2. Mobile menu opens, links work, Escape closes it", async ({ page }) => {
 
   await menuButton.click();
   await expect(menu).toBeVisible();
+  // The header's entrance animation must not trap the menu inside the header.
+  expect((await menu.boundingBox())!.height).toBe(740);
+  // Focus stays inside the open menu: back from the first item goes to the last, forward from the last to the first.
+  await menu.getByRole("link").first().focus();
+  await page.keyboard.press("Shift+Tab");
+  await expect(menu.getByRole("link", { name: consultation.label })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(menu.getByRole("link").first()).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
   await expect(menuButton).toBeFocused();
@@ -116,6 +125,8 @@ test("5b. Solutions has one anchored section per service, and its button presele
   expect(services.map((s) => s.id)).toEqual(["website", "mobile-apps", "custom-software", "marketing-seo", "automation", "customer-experience"]);
   await open(page, "/solutions#mobile-apps");
   for (const s of services) await expect(page.locator(`section#${s.id}`).getByRole("heading", { level: 2, name: s.title })).toBeAttached();
+  // The section stops just under the 72 px sticky header, not behind it or far below it.
+  await expect.poll(async () => Math.round((await page.locator("section#mobile-apps").boundingBox())!.y)).toBe(88);
   await page.locator("section#mobile-apps").getByRole("link", { name: consultation.label }).click();
   await expect(page.getByLabel(form.fields.service).locator("option:checked")).toHaveText(services[1].title);
 });
@@ -135,8 +146,139 @@ test("7. Unknown URL shows the 404 page", async ({ page }) => {
   await expect(page.locator("main").getByRole("link", { name: consultation.label })).toHaveAttribute("href", "/contact");
 });
 
+test.describe("11. Home hero", () => {
+  test("the headline reads as one sentence", async ({ page }) => {
+    await open(page, "/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Websites, apps and digital solutions that grow your business");
+  });
+
+  test("the mosaic is hidden from screen readers, can't be focused, and loops without a seam", async ({ page }) => {
+    await open(page, "/");
+    const mosaic = page.getByTestId("hero-mosaic");
+    await expect(mosaic).toHaveAttribute("aria-hidden", "true");
+    await expect(mosaic.locator("a, button, input, select, textarea, summary, [tabindex]")).toHaveCount(0);
+    // Half of each track must be exactly one set of five tiles, or the loop jumps.
+    const tracks = await mosaic.locator(".hero-track").evaluateAll((els) =>
+      els.map((el) => {
+        const top = (i: number) => el.children[i].getBoundingClientRect().top;
+        return { tiles: el.children.length, gap: Math.abs(top(5) - top(0) - el.getBoundingClientRect().height / 2) };
+      }),
+    );
+    expect(tracks).toHaveLength(3);
+    for (const t of tracks) {
+      expect(t.tiles).toBe(10);
+      expect(t.gap).toBeLessThan(0.1);
+    }
+  });
+
+  test("no sideways scroll at 360 px", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await open(page, "/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test("with reduced motion everything is visible at once and the columns stand still", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const main = page.locator("main");
+    for (const el of [
+      page.locator("header"),
+      main.getByRole("heading", { level: 1 }),
+      main.getByRole("link", { name: consultation.label }).first(),
+      main.getByRole("link", { name: whatsapp.label }).first(),
+    ]) {
+      await expect(el).toBeInViewport();
+      await expect(el).toHaveCSS("opacity", "1");
+    }
+    const animated = await page
+      .locator("header, header *, main section:first-of-type *")
+      .evaluateAll((els) => els.filter((el) => getComputedStyle(el).animationName !== "none").map((el) => el.className));
+    expect(animated).toEqual([]);
+  });
+
+  test("the columns move, and stop on hover", async ({ page, isMobile }) => {
+    test.skip(isMobile, "no hover on touch");
+    await open(page, "/");
+    const tracks = page.locator(".hero-track");
+    const get = (key: "animationName" | "animationPlayState") => tracks.evaluateAll((els, k) => els.map((el) => getComputedStyle(el)[k]), key);
+    expect(await get("animationName")).toEqual(["colDown", "colUp", "colDown"]);
+    const box = (await page.getByTestId("hero-mosaic").boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await expect.poll(() => get("animationPlayState")).toEqual(["paused", "paused", "paused"]);
+  });
+});
+
+test.describe("10. Our work", () => {
+  const track = (page: Page) => page.getByTestId("feedback-track");
+  const style = (page: Page, key: "animationName" | "animationPlayState") => track(page).evaluate((el, k) => getComputedStyle(el)[k], key);
+
+  test("loads at 360 px with the project and each feedback card once, and no sideways page scroll", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await open(page, "/work");
+    await expect(page.getByRole("heading", { level: 1, name: workHero.heading })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: featured.title })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Visit project" })).toHaveCount(0);
+    await expect(page.getByRole("blockquote")).toHaveCount(testimonials.length);
+    await expect(track(page).locator("ul[aria-hidden=true]")).toBeHidden();
+    await expect(page.getByText(feedback.swipeHint)).toBeVisible();
+    expect(await style(page, "animationName")).toBe("none");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  });
+
+  test("the nav link is current on /work", async ({ page }) => {
+    await open(page, "/work");
+    const menuButton = page.getByRole("button", { name: ui.openMenu });
+    if (await menuButton.isVisible()) await menuButton.click();
+    await expect(page.getByRole("navigation", { name: ui.mainNav }).getByRole("link", { name: "Our work" })).toHaveAttribute("aria-current", "page");
+  });
+
+  test("links in the duplicate cards can't be focused", async ({ page }) => {
+    await open(page, "/work");
+    const links = track(page).locator("ul[aria-hidden=true] a");
+    await expect(links).toHaveCount(1);
+    await expect(links).toHaveAttribute("tabindex", "-1");
+  });
+
+  test("the row moves on desktop and stops on hover", async ({ page, isMobile }) => {
+    test.skip(isMobile, "touch devices get the swipe list");
+    await open(page, "/work");
+    expect(await style(page, "animationName")).toBe("marquee");
+    expect(await style(page, "animationPlayState")).toBe("running");
+    // Not hover(): Playwright waits for the element to stop moving first.
+    const row = track(page).locator("..");
+    await row.scrollIntoViewIfNeeded();
+    const box = (await row.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await expect.poll(() => style(page, "animationPlayState")).toBe("paused");
+    await page.mouse.move(0, 0);
+    await expect.poll(() => style(page, "animationPlayState")).toBe("running");
+  });
+
+  test("keyboard focus stops the row with the focused button on screen", async ({ page, isMobile }) => {
+    test.skip(isMobile, "touch devices get the swipe list");
+    await open(page, "/work");
+    await page.locator("main").getByRole("link", { name: consultation.label }).last().focus();
+    await page.keyboard.press("Tab");
+    const button = track(page).locator("ul").first().getByRole("link", { name: feedback.closing.cta.label });
+    await expect(button).toBeFocused();
+    await expect(button).toBeInViewport({ ratio: 1 });
+    expect(await style(page, "animationPlayState")).toBe("paused");
+  });
+
+  test("reduced motion gives a still, scrollable list", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await open(page, "/work");
+    expect(await style(page, "animationName")).toBe("none");
+    await expect(track(page).locator("ul[aria-hidden=true]")).toBeHidden();
+    const row = track(page).locator("..");
+    expect(await row.evaluate((el) => el.scrollWidth > el.clientWidth && getComputedStyle(el).overflowX === "auto")).toBe(true);
+  });
+});
+
 for (const path of pages) {
   test(`8. axe finds no serious or critical issues on ${path}`, async ({ page }) => {
+    // Check the finished page: mid-fade text (the entrance) would read as low contrast.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, path);
     // nextjs-portal is the dev-only Next.js overlay, not part of the site.
     const { violations } = await new AxeBuilder({ page }).exclude("nextjs-portal").analyze();

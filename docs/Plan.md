@@ -8,7 +8,7 @@ Phase 1 ships seven pages and a working consultation form in about 3 weeks. The 
 |---|---|---|
 | 0. Inputs | Confirm the open items below | Week 1, days 1–2 |
 | 1. Launch | Home, Solutions, Industries, About, Contact, Privacy, Terms, form, WhatsApp, SEO basics | End of week 3 |
-| 2. Proof | Our Work / Case Studies page, client quotes, Google reviews | After the first 2–3 client projects |
+| 2. Proof | Case studies on the Our work page, client quotes, Google reviews | After the first 2–3 client projects |
 | 3. Grow | Industry landing pages (salon, dental, restaurant), blog for local SEO, Products, Careers | When leads and content justify it |
 
 ## Phase 1 milestones

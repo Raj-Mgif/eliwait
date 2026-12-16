@@ -1,24 +1,27 @@
 // Home page copy. Services, problems and industries live in their own files.
 
+// The headline is stored as lines so each one can slide in; it still reads as one sentence.
+const headlineLines = ["Websites, apps", "and digital", "solutions that", "grow your business"];
+
 export const hero = {
-  heading: "Websites, apps and digital solutions that grow your business",
+  headlineLines,
+  heading: headlineLines.join(" "),
   text: "ELIWAIT Technologies builds websites, mobile apps, custom software and digital marketing for growing businesses, with automation that keeps customers from waiting.",
-  note: "Free quote, no obligation.",
 };
 
-// The drawn WhatsApp booking mockup in the hero.
-export const mockup = {
-  label: "Example: a salon customer books a haircut on WhatsApp and gets an automatic reply.",
-  business: "Glow Salon",
-  subtitle: "Automated by ELIWAIT",
-  messages: [
-    { from: "customer", text: "Hi, can I book a haircut for tomorrow evening?", time: "10:42 pm" },
-    { from: "business", text: "Hi Priya! Tomorrow we have 6:00 pm or 7:30 pm free. Which suits you?", time: "10:42 pm" },
-    { from: "customer", text: "7:30 please", time: "10:43 pm" },
-    { from: "business", text: "Booked: haircut, tomorrow at 7:30 pm. We'll remind you 2 hours before.", time: "10:43 pm" },
+// Labels in the hero mosaic, one per service. components/HeroMosaic.tsx relies on this order.
+export const heroTiles = ["Websites", "Mobile apps", "Custom software", "Local SEO", "Automation", "CRM"];
+
+// The other mosaic tiles. Glow Salon is a made-up demo business, not a client.
+export const heroMosaic = {
+  chats: [
+    { customer: "Do you have a slot at 6?", business: "Yes, 6:15 pm is free. Shall I book it?" },
+    { customer: "Can I order for pickup?", business: "Sure. Your order will be ready in 20 minutes." },
   ],
-  badgeValue: "2 sec",
-  badgeText: "reply time, at 10:42 pm",
+  booking: { title: "Book a visit", times: ["10:00", "11:30", "2:00", "6:15"] },
+  reminder: { title: "Reminder", text: "Your appointment is tomorrow at 11:00 am." },
+  maps: { business: "Glow Salon", status: "Open now", action: "Directions" },
+  photoLabels: { salon: "[PHOTO: salon]", dental: "[PHOTO: dental]", restaurant: "[PHOTO: restaurant]" },
 };
 
 export const servicesSection = {

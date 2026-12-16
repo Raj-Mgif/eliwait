@@ -12,6 +12,7 @@ type ButtonProps = {
   external?: boolean;
   className?: string;
   onClick?: () => void;
+  tabIndex?: number;
   children: React.ReactNode;
 };
 
@@ -22,17 +23,17 @@ const base =
 // Shared with the form's submit <button>, which can't be a link.
 export const buttonClass = (variant: keyof typeof variants = "primary") => `${base} ${variants[variant]}`;
 
-export function Button({ href, variant = "primary", external, className = "", onClick, children }: ButtonProps) {
+export function Button({ href, variant = "primary", external, className = "", onClick, tabIndex, children }: ButtonProps) {
   const classes = `${buttonClass(variant)} ${className}`;
   if (external) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} onClick={onClick}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} onClick={onClick} tabIndex={tabIndex}>
         {children}
       </a>
     );
   }
   return (
-    <Link href={href} className={classes} onClick={onClick}>
+    <Link href={href} className={classes} onClick={onClick} tabIndex={tabIndex}>
       {children}
     </Link>
   );

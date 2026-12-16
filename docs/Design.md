@@ -78,6 +78,8 @@ Poppins from Google Fonts, weights 400, 600 and 700.
 | Service card | Title, one line, up to 5 bullets, "See details" link. Six cards: 3 columns from 1024 px, 2 from 768 px, 1 on phones |
 | Industry card | Photo slot or drawn illustration, name, one line |
 | Step | Big number, title, one sentence (How it works) |
+| Feedback card | On Ink: 360 px wide (290 px under 1024 px), 20 px radius, 1 px white border at 18%, Signal quote mark, white text, name and business under a divider. Closing card: Signal with Ink text and a dark button |
+| App mockup panel | White, 28 px radius, Line border, holding a phone drawn in code (14 px Ink frame, 44 px radius, Mist screen) |
 | CTA band | Ink background, white heading, orange button |
 | Form field | Label above, 48 px tall, 12 px radius, error text in Ember below |
 | Footer | Ink background, alternate logo, pages, contact details, social links, legal links |
@@ -85,7 +87,7 @@ Poppins from Google Fonts, weights 400, 600 and 700.
 ## Home page, top to bottom
 
 1. Header
-2. Hero: tagline, one-line explanation, two buttons (consultation, WhatsApp), a drawn WhatsApp booking mockup
+2. Hero: headline, one-line explanation and two buttons (quote, WhatsApp) on the left; a moving mosaic of tiles on the right (below the text under 1024 px)
 3. Problems → solutions (cards)
 4. Six services
 5. Industries, top three first
@@ -93,6 +95,22 @@ Poppins from Google Fonts, weights 400, 600 and 700.
 7. Why ELIWAIT (4 points, 4 columns from 1024 px)
 8. CTA band
 9. Footer
+
+### Hero mosaic (`components/HeroMosaic.tsx`)
+
+- Three columns of five 4:5 tiles: service labels, chats, booking, reminder, Maps listing and photo slots. Decorative, so `aria-hidden` with nothing focusable.
+- Desktop: text column 520 px, tiles up to 200×250 px (they shrink between 1024 and 1248 px), 12 px gap, 20 px radius. Hero height is the screen minus the header, 640 to 880 px. Below 1024 px: a band 460 px tall (380 px on phones), 8 px gap, 16 px radius.
+- Columns 1 and 3 sit 86 px lower, column 2 sits 12 px higher (40% of that below 1024 px).
+- The selected booking time is Ink on Signal: white fails AA contrast at that size.
+- Photos: put `salon.jpg`, `dental.jpg` and `restaurant.jpg` (portrait 4:5, at least 600×750 px) in `public/images/hero/`, then restart or redeploy. Until then a Line-coloured placeholder shows.
+
+## Our work page, top to bottom
+
+1. Hero (Paper): eyebrow in Ember, heading, lead, two buttons, note
+2. Featured project (Mist): app mockup panel left, details right from 1024 px; one column below
+3. Client feedback (Ink): eyebrow in Signal, white heading, moving row of feedback cards that runs off the screen edges (no gradient fade)
+4. CTA band
+5. Footer
 
 ## Imagery
 
@@ -103,7 +121,20 @@ Poppins from Google Fonts, weights 400, 600 and 700.
 
 ## Motion
 
-The spinner a in the header logo turns once on page load (800 ms). Cards fade up 16 px on scroll (300 ms). All motion is switched off for `prefers-reduced-motion`.
+All motion is CSS only, in `app/globals.css`. Easings: `--ease-expo`, `--ease-quart`, `--ease-quint`.
+
+| Motion | Timing |
+|---|---|
+| Header slides down; then logo, nav links and button drop in | 950 ms; from 250 ms, links 60 ms apart |
+| Home headline lines slide up from behind a clip | 1000 ms each, from 300 ms, 85 ms apart |
+| Home lead, then the two buttons rise and fade in | 800 ms at 650 ms; 700 ms at 780 and 860 ms |
+| Home mosaic columns rise and fade in | 2100 ms, from 150 ms, 100 ms apart |
+| Home mosaic loop: columns 1 and 3 one way, column 2 the other; pauses on hover | 32 s, endless |
+| Mobile menu items rise on every open | 420 ms, 50 ms apart |
+
+The header entrance plays on a full page load only, not when moving between pages.
+
+The spinner a in the header logo turns once on page load (800 ms). Cards fade up 16 px on scroll (300 ms). The feedback cards on Our work move left to right in a 40 s loop, only from 1024 px with a mouse, and stop on hover or focus. All motion is switched off for `prefers-reduced-motion`.
 
 ## Accessibility
 

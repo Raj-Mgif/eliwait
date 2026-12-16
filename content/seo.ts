@@ -10,7 +10,7 @@ export const seo = {
     name: "Home",
     title: `Website Development Company in ${city} | ELIWAIT`,
     description: `Websites, app development, digital marketing and automation for growing businesses in ${city}. Get a free quote, no obligation.`,
-    lastModified: "2026-12-15",
+    lastModified: "2026-12-16",
   },
   "/solutions": {
     name: "Solutions",
@@ -25,6 +25,13 @@ export const seo = {
     description:
       "Websites, apps, booking systems and marketing for salons, dental clinics and restaurants. Also for gyms, retail and other local businesses.",
     lastModified: "2026-12-15",
+  },
+  "/work": {
+    name: "Our work",
+    title: "Our Work: Apps & Digital Products | ELIWAIT",
+    description:
+      "See the digital products and technology solutions ELIWAIT Technologies has designed and developed, including Splitmate, a shared expenses app.",
+    lastModified: "2026-12-16",
   },
   "/about": {
     name: "About",

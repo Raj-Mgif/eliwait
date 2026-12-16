@@ -59,12 +59,13 @@ Six services with equal weight, in this order (split on 2026-12-15 from the earl
 | Home | Value proposition, problems → solutions, services, industries, how it works, why ELIWAIT, call to action |
 | Solutions | The six services in detail |
 | Industries | One section per industry, top three first |
+| Our work | Featured project and client feedback |
 | About | Story, mission, vision, approach |
 | Contact | Quote form, WhatsApp, email, location, FAQ |
 | Privacy Policy | How form and WhatsApp data is used |
 | Terms | Website terms of use |
 
-Phase 2: Our Work / Case Studies. Later: Products, Careers.
+Phase 2: Case Studies. Later: Products, Careers.
 
 ## 7. Functional requirements
 

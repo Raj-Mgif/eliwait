@@ -1,8 +1,10 @@
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { Fragment } from "react";
 import { Button } from "@/components/Button";
-import { hero, howItWorks, industriesSection, mockup, problemsSection, servicesSection, whyEliwait } from "@/content/home";
+import { HeroMosaic } from "@/components/HeroMosaic";
+import { hero, howItWorks, industriesSection, problemsSection, servicesSection, whyEliwait } from "@/content/home";
 import { topIndustries } from "@/content/industries";
 import { problems } from "@/content/problems";
 import { services } from "@/content/services";
@@ -27,52 +29,28 @@ export default function Home() {
 
 function Hero() {
   return (
-    <section className="wrap grid items-center gap-14 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-20">
-      <div>
-        <h1 className="max-w-[620px]">{hero.heading}</h1>
-        <p className="mt-6 max-w-[540px]">{hero.text}</p>
-        <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+    <section className="wrap grid gap-10 pt-8 pb-14 md:pt-14 lg:h-[calc(100svh-72px)] lg:max-h-[880px] lg:min-h-[640px] lg:grid-cols-[520px_minmax(0,624px)] lg:justify-between lg:py-0">
+      <div className="lg:self-center">
+        <h1>
+          {hero.headlineLines.map((line, i) => (
+            <Fragment key={line}>
+              {i > 0 && " "}
+              <span className="hero-line">
+                <span>{line}</span>
+              </span>
+            </Fragment>
+          ))}
+        </h1>
+        <p className="hero-text mt-5 max-w-[460px] lg:mt-6 lg:text-xl">{hero.text}</p>
+        <div className="hero-buttons mt-6 flex flex-col gap-3 md:flex-row lg:mt-10">
           <Button href={consultation.href}>{consultation.label}</Button>
           <Button href={whatsappHref} variant="secondary" external>
             {whatsapp.label}
           </Button>
         </div>
-        <p className="mt-6 text-sm">{hero.note}</p>
       </div>
-      <PhoneMockup />
+      <HeroMosaic />
     </section>
-  );
-}
-
-// Drawn in code, not an image (docs/Design.md imagery). Read as one image by screen readers.
-function PhoneMockup() {
-  return (
-    <div role="img" aria-label={mockup.label} className="relative mx-auto w-full max-w-[340px] pb-8">
-      <div className="overflow-hidden rounded-[44px] border-[14px] border-ink bg-mist">
-        <div className="flex items-center gap-3 border-b border-line bg-paper px-4 py-3">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-ink text-lg font-bold text-white">e</span>
-          <span className="leading-tight">
-            <span className="block text-[15px] font-semibold text-ink">{mockup.business}</span>
-            <span className="block text-xs">{mockup.subtitle}</span>
-          </span>
-        </div>
-        <div className="flex flex-col gap-3 px-3 pt-4 pb-10 text-[13px] leading-snug text-ink">
-          {mockup.messages.map((m, i) => (
-            <div
-              key={i}
-              className={`max-w-[85%] rounded-2xl px-3 py-2 ${m.from === "customer" ? "ml-auto bg-peach" : "border border-line bg-paper"}`}
-            >
-              {m.text}
-              <span className="mt-1 block text-right text-[10px] text-graphite">{m.time}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="absolute bottom-0 left-1/2 flex -translate-x-1/2 items-baseline gap-2 rounded-full border-4 border-paper bg-signal px-6 py-2.5 whitespace-nowrap text-ink">
-        <span className="text-2xl font-bold">{mockup.badgeValue}</span>
-        <span className="text-sm">{mockup.badgeText}</span>
-      </div>
-    </div>
   );
 }
 
