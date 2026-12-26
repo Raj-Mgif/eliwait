@@ -58,6 +58,7 @@ Every change to the project is recorded here, and the affected docs are updated 
 
 | Date | Change | Docs updated |
 |---|---|---|
+| 2026-12-27 | Footer tagline says "custom software" (also used to check that Vercel deploys on push) | Readme.md |
 | 2026-12-27 | List of every placeholder, sample and missing detail, from a full run of every page | Missing-details.md, Readme.md |
 | 2026-12-16 | New Home hero: headline and buttons beside a moving mosaic of tiles, with a load entrance for the header, headline and mosaic, and animated mobile menu items; the WhatsApp phone mockup is gone | Design.md, Feature.md, Testing.md, Debugging.md |
 | 2026-12-16 | Our work page (`/work`): featured project (Splitmate), moving client feedback row, sample quotes hidden in production; added to the nav, sitemap and share images | Feature.md, Design.md, prd.md, Plan.md, Testing.md |

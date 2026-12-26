@@ -42,7 +42,7 @@ export const ctaBand = {
 };
 
 export const footer = {
-  tagline: "Websites, mobile apps, software, digital marketing and automation for growing businesses.",
+  tagline: "Websites, mobile apps, custom software, digital marketing and automation for growing businesses.",
   company: "ELIWAIT Technologies", // same as business.name
   legal: [
     { label: "Privacy Policy", href: "/privacy" },
