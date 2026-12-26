@@ -1,10 +1,12 @@
+import { showWorkPage } from "./work";
+
 // Site-wide copy: navigation, contact details, CTA band, footer.
 // Bracketed values are placeholders until the real details are confirmed (docs/Plan.md open items).
 
 export const nav = [
   { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
-  { label: "Our work", href: "/work" },
+  ...(showWorkPage ? [{ label: "Our work", href: "/work" }] : []),
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

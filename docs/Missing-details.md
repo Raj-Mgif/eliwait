@@ -34,6 +34,7 @@ Also needed: the Supabase project with the `leads` table (SQL in `Database.md`),
 - Photo slots: "Salon photo", "Clinic photo", "Restaurant photo" (grey boxes).
 
 ### Our work (`content/work.ts`)
+- The whole page is hidden for now (`showWorkPage = false`). The items below matter once it's switched back on.
 - Five testimonials are **samples**: quotes written for the design, names `[CLIENT NAME]`, businesses `[Salon, city]`, `[Dental clinic, city]`, `[Restaurant, city]`, `[Gym, city]`, `[Retail store, city]`. They show with a "Sample" tag in development and previews and are hidden in production. With none real, the whole feedback section is hidden in production.
 - Splitmate link: `[SPLITMATE URL]`, so the "Visit project" button is hidden.
 - Splitmate app mockup uses demo data (Weekend trip, ₹1,250, Aman, Riya, hotel split).

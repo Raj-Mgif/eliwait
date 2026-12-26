@@ -58,6 +58,7 @@ Every change to the project is recorded here, and the affected docs are updated 
 
 | Date | Change | Docs updated |
 |---|---|---|
+| 2026-12-27 | Our work page hidden for now: route moved to `app/_work` (404) and `showWorkPage = false` in `content/work.ts` drops its nav and footer link and sitemap entry | Feature.md, Readme.md |
 | 2026-12-27 | Footer tagline says "custom software" (also used to check that Vercel deploys on push) | Readme.md |
 | 2026-12-27 | List of every placeholder, sample and missing detail, from a full run of every page | Missing-details.md, Readme.md |
 | 2026-12-16 | New Home hero: headline and buttons beside a moving mosaic of tiles, with a load entrance for the header, headline and mosaic, and animated mobile menu items; the WhatsApp phone mockup is gone | Design.md, Feature.md, Testing.md, Debugging.md |

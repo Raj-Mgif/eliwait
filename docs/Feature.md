@@ -5,7 +5,7 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 ## Site-wide
 
 ### F1. Header and navigation
-- Logo (links to Home), links: Solutions, Industries, Our work, About, Contact; button "Get a free quote" → `/contact`.
+- Logo (links to Home), links: Solutions, Industries, Our work (while it's switched on, see F14), About, Contact; button "Get a free quote" → `/contact`.
 - Under 1024 px, links collapse into a menu button that opens a full-screen menu; Escape and the close button shut it.
 - Sticky on scroll; current page is marked with `aria-current="page"`.
 
@@ -69,6 +69,7 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 - Brand-styled "Page not found" with links to Home and Contact (`app/not-found.tsx`). Returns status 404 with a noindex tag.
 
 ### F14. Our work (`/work`)
+- **Hidden for now (2026-12-27).** The route is in `app/_work` (a private folder, so `/work` returns the 404 page) and `showWorkPage` in `content/work.ts` is `false`, which leaves it out of the nav, footer and sitemap. To bring it back: rename `app/_work` to `app/work` and set `showWorkPage` to `true`.
 - Hero, the featured project (Splitmate, with a coded app mockup) and client feedback. All copy is in `content/work.ts`.
 - "Visit project" stays hidden until `featured.visit.url` is a real `https://` address.
 - Testimonials marked `isSample: true` show only in development and previews, with a "Sample" tag. Production (`VERCEL_ENV=production`) shows real ones only; with none, the whole feedback section is left out (`lib/testimonials.ts`). Never invent client names.

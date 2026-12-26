@@ -5,9 +5,9 @@ import { hero } from "@/content/home";
 import { services } from "@/content/services";
 import { seo, type PagePath } from "@/content/seo";
 import { consultation, nav, notFound, ui, whatsapp } from "@/content/site";
-import { featured, feedback, testimonials, workHero } from "@/content/work";
+import { featured, feedback, showWorkPage, testimonials, workHero } from "@/content/work";
 
-const pages = ["/", "/solutions", "/industries", "/work", "/about", "/contact", "/privacy", "/terms"];
+const pages = ["/", "/solutions", "/industries", ...(showWorkPage ? ["/work"] : []), "/about", "/contact", "/privacy", "/terms"];
 
 // Clicks before React has hydrated do nothing, so wait until React has attached to the header (a client
 // component). Not "networkidle": Chrome can hold repeated background prefetches open for ~30 s on a revisit.
@@ -208,7 +208,16 @@ test.describe("11. Home hero", () => {
   });
 });
 
+test("10a. While Our work is hidden, /work is a 404 and isn't linked or in the sitemap", async ({ page, request }) => {
+  test.skip(showWorkPage, "Our work is switched on");
+  expect((await page.goto("/work"))!.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1, name: notFound.title })).toBeVisible();
+  await expect(page.locator('a[href="/work"]')).toHaveCount(0);
+  expect(await (await request.get("/sitemap.xml")).text()).not.toContain("/work");
+});
+
 test.describe("10. Our work", () => {
+  test.skip(!showWorkPage, "Our work is hidden (showWorkPage in content/work.ts)");
   const track = (page: Page) => page.getByTestId("feedback-track");
   const style = (page: Page, key: "animationName" | "animationPlayState") => track(page).evaluate((el, k) => getComputedStyle(el)[k], key);
 

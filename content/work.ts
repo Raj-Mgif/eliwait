@@ -2,6 +2,10 @@
 // The testimonials below are SAMPLES (isSample: true): replace them with real client words before launch, and
 // never invent client names. Samples never show on the production site (lib/testimonials.ts).
 
+// Hidden for now. The page lives in app/_work (the underscore takes it out of routing, so /work is a 404), and false
+// drops its nav and footer link and its sitemap entry. To bring it back: rename app/_work to app/work and set this to true.
+export const showWorkPage = false;
+
 export type Testimonial = { quote: string; name: string; business: string; isSample: boolean };
 
 export const workHero = {
