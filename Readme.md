@@ -50,6 +50,7 @@ Home · Solutions · Industries · Our work · About · Contact · Privacy Polic
 | [Testing.md](docs/Testing.md) | What to test and how |
 | [Debugging.md](docs/Debugging.md) | Common problems and fixes |
 | [Agent.md](docs/Agent.md) | Rules for AI coding agents |
+| [Missing-details.md](docs/Missing-details.md) | Placeholders, sample data and details still needed before launch |
 
 ## Changelog
 
@@ -57,6 +58,7 @@ Every change to the project is recorded here, and the affected docs are updated 
 
 | Date | Change | Docs updated |
 |---|---|---|
+| 2026-12-27 | List of every placeholder, sample and missing detail, from a full run of every page | Missing-details.md, Readme.md |
 | 2026-12-16 | New Home hero: headline and buttons beside a moving mosaic of tiles, with a load entrance for the header, headline and mosaic, and animated mobile menu items; the WhatsApp phone mockup is gone | Design.md, Feature.md, Testing.md, Debugging.md |
 | 2026-12-16 | Our work page (`/work`): featured project (Splitmate), moving client feedback row, sample quotes hidden in production; added to the nav, sitemap and share images | Feature.md, Design.md, prd.md, Plan.md, Testing.md |
 | 2026-12-15 | Full-service positioning in the copy (design and pages unchanged): six services on Solutions with anchors `#website`, `#mobile-apps`, `#custom-software`, `#marketing-seo`, `#automation`, `#customer-experience`; new hero, problems, How it works (4 steps) and Why ELIWAIT (4 points); "Get a free quote" button; form, API and database take the six services (`supabase/migrations/20261215_six_services.sql`); new SEO titles and descriptions | prd.md, Feature.md, Design.md, API.md, Database.md |
