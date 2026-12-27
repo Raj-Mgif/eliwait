@@ -58,6 +58,7 @@ Every change to the project is recorded here, and the affected docs are updated 
 
 | Date | Change | Docs updated |
 |---|---|---|
+| 2026-12-27 | Canonicals, sitemap and share images use https://www.eliwait.com on Vercel (`siteDomain`); `public/llms.txt` added; sitemap dates refreshed | Feature.md, Missing-details.md, Readme.md |
 | 2026-12-27 | Contact form works without JavaScript (form posts are saved, then redirect to /contact?sent=1); Home problem rows link to their service | API.md, Feature.md, Missing-details.md, Readme.md |
 | 2026-12-27 | Home mosaic: Automate, Innovate and Elevate word cards, one per column; About: "Our story" written, with a drawn phone illustration (`components/StoryIllustration.tsx`) | Design.md, Missing-details.md, Readme.md |
 | 2026-12-27 | Launch prep: AI-generated dental and restaurant photos; About story placeholder removed; legal pages dated, draft notice and analytics sentence removed | Missing-details.md, Readme.md |

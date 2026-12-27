@@ -23,7 +23,7 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 - Open Graph and Twitter image per page (1200×630, the brand's Soft theme), drawn by `lib/og.tsx` from each page's `opengraph-image.tsx` at build time, in Poppins from `@fontsource/poppins`.
 - `app/sitemap.ts` lists every page with its `lastModified` date from `content/seo.ts`. `app/robots.ts` allows everything only when `VERCEL_ENV` is `production`; previews and local builds are blocked.
 - JSON-LD (`components/JsonLd.tsx`, data in `lib/seo.ts`): Organization and LocalBusiness on Home (name, URL, phone, city, share image; `sameAs` from `socialProfiles` in `content/site.ts`), one Service per service on Solutions, FAQPage on Contact, BreadcrumbList on every page. Organization has the logo (`public/brand/ELIWAIT-Technologies-primary-light.svg`). No street address, opening hours, ratings or reviews until they are confirmed.
-- Canonical URLs come from `NEXT_PUBLIC_SITE_URL` (Vercel's production domain is the fallback).
+- Canonical URLs come from `NEXT_PUBLIC_SITE_URL`, else `siteDomain` in `content/site.ts` (https://www.eliwait.com) on Vercel.
 - Name, phone and city are written once (`business` and `contact` in `content/site.ts`) and reused by the footer, Contact page and JSON-LD, so they match the Google Business Profile.
 - `<html lang="en-IN">`. Every service links to its Solutions anchor and to `/contact?service=`; every industry links to its Industries anchor and to `/contact?industry=`.
 - Target: mobile Lighthouse 90+ in every category, LCP under 2.5 s, CLS under 0.1.

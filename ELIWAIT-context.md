@@ -177,7 +177,7 @@ Other methods get 405 from Next.js.
 - `content/seo.ts` holds the title (max 60 characters), description (max 155) and `lastModified` for each route. `pageMetadata(path)` builds the title, canonical, Open Graph and Twitter tags. Update `lastModified` when a page's content changes.
 - JSON-LD: Organization and LocalBusiness on Home, a Service per service on Solutions, FAQPage on Contact, BreadcrumbList everywhere. No street address, ratings or reviews until confirmed.
 - `robots.ts` blocks all crawling unless `VERCEL_ENV === "production"`.
-- `siteUrl` uses `NEXT_PUBLIC_SITE_URL`, then Vercel's production domain, then localhost.
+- `siteUrl` uses `NEXT_PUBLIC_SITE_URL`, then `siteDomain` (https://www.eliwait.com) on Vercel, then localhost.
 
 **Adding a page:** create `app/<route>/page.tsx` with `pageMetadata` and `<JsonLd>`, its two share-image files, a `content/seo.ts` entry (this also adds it to the sitemap), its copy in `content/`, a `nav` entry if needed, and its path in the `pages` list in `e2e/site.spec.ts`.
 

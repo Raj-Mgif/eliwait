@@ -16,7 +16,7 @@ City (Ghaziabad), phone and WhatsApp (+91 90057 29952) and email (support@eliwai
 |---|---|
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Every valid form submission fails with 500 and the visitor sees the error message |
 | `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, `LEAD_FROM_EMAIL` | No lead email to the team |
-| `NEXT_PUBLIC_SITE_URL` | Canonicals, sitemap and share images point at `localhost` or the Vercel domain |
+| `NEXT_PUBLIC_SITE_URL` | Optional: on Vercel the site uses `siteDomain` (https://www.eliwait.com) from `content/site.ts` |
 
 Also needed: the Supabase project with the `leads` table (SQL in `Database.md`), a verified sending domain in Resend, the domain itself and the Vercel project.
 

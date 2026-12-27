@@ -1,0 +1,18 @@
+# ELIWAIT Technologies
+
+> ELIWAIT Technologies, based in Ghaziabad, India, builds websites, mobile apps, custom software, digital marketing and business automation for small and medium businesses such as salons, dental clinics and restaurants.
+
+Contact: WhatsApp +91 90057 29952, support@eliwait.com
+
+## Pages
+
+- [Home](https://www.eliwait.com/): what ELIWAIT does and the problems it solves for local businesses
+- [Solutions](https://www.eliwait.com/solutions): the six services: websites, mobile apps, custom software, digital marketing and local SEO, business automation, CRM and customer experience
+- [Industries](https://www.eliwait.com/industries): how the services work for salons, dental clinics, restaurants and other local businesses
+- [About](https://www.eliwait.com/about): why ELIWAIT was started, its mission and how it works
+- [Contact](https://www.eliwait.com/contact): free quote form, WhatsApp and email
+
+## Optional
+
+- [Privacy](https://www.eliwait.com/privacy): how enquiry data is handled
+- [Terms](https://www.eliwait.com/terms): terms of use

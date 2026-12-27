@@ -23,6 +23,9 @@ export const whatsapp = {
 
 // Name, phone and city: written once, used by the footer, Contact page and structured data, so they
 // always match the Google Business Profile. Write the phone the way the profile shows it (+91 98765 43210).
+// The live address: canonicals, the sitemap and share images use it on Vercel (lib/seo.ts).
+export const siteDomain = "https://www.eliwait.com";
+
 export const business = { name: "ELIWAIT Technologies", city: "Ghaziabad", country: "India" };
 
 export const contact = {

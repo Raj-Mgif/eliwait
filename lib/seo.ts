@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import { faq } from "@/content/faq";
 import { seo, type PagePath } from "@/content/seo";
 import { services } from "@/content/services";
-import { business, contact, socialProfiles } from "@/content/site";
+import { business, contact, siteDomain, socialProfiles } from "@/content/site";
 
-// The real domain goes in NEXT_PUBLIC_SITE_URL; Vercel's production domain is the fallback.
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
-).replace(/\/$/, "");
+// On Vercel every build (previews too) points canonicals at the real domain, so Google never indexes
+// eliwait.vercel.app. NEXT_PUBLIC_SITE_URL overrides it; local builds use localhost.
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL ? siteDomain : "http://localhost:3000")).replace(/\/$/, "");
 
 export function pageMetadata(path: PagePath): Metadata {
   const { title, description } = seo[path];
