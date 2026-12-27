@@ -17,20 +17,22 @@ export const whatsapp = {
   label: "Chat on WhatsApp",
   floatingLabel: "Chat on WhatsApp",
   prefill: "Hi ELIWAIT, I'd like a free quote",
+  // Digits only, with the country code. NEXT_PUBLIC_WHATSAPP_NUMBER overrides it.
+  number: "919005729952",
 };
 
 // Name, phone and city: written once, used by the footer, Contact page and structured data, so they
 // always match the Google Business Profile. Write the phone the way the profile shows it (+91 98765 43210).
-export const business = { name: "ELIWAIT Technologies", city: "[YOUR CITY]", country: "India" };
+export const business = { name: "ELIWAIT Technologies", city: "Ghaziabad", country: "India" };
 
 export const contact = {
-  whatsappDisplay: "[YOUR NUMBER]",
-  email: "[YOUR EMAIL]",
+  whatsappDisplay: "+91 90057 29952",
+  email: "support@eliwait.com",
   location: `${business.city}, ${business.country}`,
 };
 
-// Full URLs of social profiles (Instagram, Facebook, LinkedIn). Empty until they exist; used for sameAs.
-export const socialProfiles: string[] = [];
+// Social profiles (Instagram, Facebook, LinkedIn): footer links and JSON-LD sameAs. Add others as they exist.
+export const socialProfiles = [{ label: "Instagram", href: "https://www.instagram.com/eliwait_technologies/" }];
 
 export const notFound = {
   title: "Page not found",
@@ -58,4 +60,5 @@ export const ui = {
   closeMenu: "Close menu",
   mainNav: "Main",
   logoAlt: "ELIWAIT Technologies home",
+  photoComingSoon: "Photo coming soon",
 };

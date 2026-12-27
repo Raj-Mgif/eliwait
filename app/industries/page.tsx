@@ -2,6 +2,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
+import { IndustryPhoto } from "@/components/IndustryPhoto";
 import { industriesPage, otherIndustries, topIndustries } from "@/content/industries";
 import { consultation } from "@/content/site";
 
@@ -16,8 +17,8 @@ export default function IndustriesPage() {
       <section className="wrap grid gap-12 pb-16 md:grid-cols-3 md:gap-8 lg:pb-24">
         {topIndustries.map((ind) => (
           <article key={ind.id} id={ind.id}>
-            {/* Photo slot, 4:3 (docs/Design.md). Placeholder until real photos arrive. */}
-            <div className="flex aspect-[4/3] items-center justify-center rounded-[20px] bg-line text-sm">{ind.pagePhotoLabel}</div>
+            {/* Photo slot, 4:3 (docs/Design.md). */}
+            <IndustryPhoto id={ind.id} className="aspect-[4/3] rounded-[20px]" sizes="(width >= 768px) 33vw, 100vw" />
             <h2 className="mt-6 text-2xl lg:text-[28px]">{ind.name}</h2>
             <p className="mt-4 text-base">{ind.description}</p>
             <ul className="mt-5 list-disc space-y-1.5 pl-5 text-base text-ink">

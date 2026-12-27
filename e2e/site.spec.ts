@@ -157,16 +157,16 @@ test.describe("11. Home hero", () => {
     const mosaic = page.getByTestId("hero-mosaic");
     await expect(mosaic).toHaveAttribute("aria-hidden", "true");
     await expect(mosaic.locator("a, button, input, select, textarea, summary, [tabindex]")).toHaveCount(0);
-    // Half of each track must be exactly one set of five tiles, or the loop jumps.
+    // Half of each track must be exactly one set of six tiles, or the loop jumps.
     const tracks = await mosaic.locator(".hero-track").evaluateAll((els) =>
       els.map((el) => {
         const top = (i: number) => el.children[i].getBoundingClientRect().top;
-        return { tiles: el.children.length, gap: Math.abs(top(5) - top(0) - el.getBoundingClientRect().height / 2) };
+        return { tiles: el.children.length, gap: Math.abs(top(6) - top(0) - el.getBoundingClientRect().height / 2) };
       }),
     );
     expect(tracks).toHaveLength(3);
     for (const t of tracks) {
-      expect(t.tiles).toBe(10);
+      expect(t.tiles).toBe(12);
       expect(t.gap).toBeLessThan(0.1);
     }
   });

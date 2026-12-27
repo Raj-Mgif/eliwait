@@ -1,5 +1,5 @@
-import Image from "next/image";
-import { heroMosaic, heroTiles } from "@/content/home";
+import { heroMosaic, heroTiles, heroWords } from "@/content/home";
+import { IndustryPhoto } from "./IndustryPhoto";
 
 // Decorative moving mosaic beside the Home headline. Server component: the motion is CSS only (app/globals.css).
 // Tiles are 200x250 px at full size. Text inside is sized in em from the tile's own width (1em = 13 px at 200 px),
@@ -25,6 +25,14 @@ function Label({ tone, text }: { tone: keyof typeof labelTones; text: string }) 
   return (
     <Tile className={labelTones[tone]}>
       <div className="mt-auto p-[10cqw] text-[length:max(12px,10cqw)] leading-[1.2] font-semibold">{text}</div>
+    </Tile>
+  );
+}
+
+function Word({ text }: { text: string }) {
+  return (
+    <Tile className="bg-ink text-white">
+      <div className="flex h-full items-center justify-center p-[8cqw] text-center text-[length:max(14px,14cqw)] leading-none font-bold">{text}</div>
     </Tile>
   );
 }
@@ -91,20 +99,11 @@ function Maps() {
   );
 }
 
-// Photo slots: add public/images/hero/salon.jpg (salon interior), dental.jpg (clinic reception) and restaurant.jpg
-// (restaurant or cafe), then restart or redeploy; next.config.ts finds them. Portrait 4:5, at least 600x750 px,
-// real Indian small businesses, warm natural light, no visible brand names.
-function Photo({ name }: { name: keyof typeof heroMosaic.photoLabels }) {
-  if (process.env.HERO_PHOTOS?.split(",").includes(name)) {
-    return (
-      <Tile className="bg-line">
-        <Image src={`/images/hero/${name}.jpg`} alt="" fill sizes="(width >= 1024px) 200px, 33vw" className="object-cover" />
-      </Tile>
-    );
-  }
+// Photo tiles use the industry photos (components/IndustryPhoto.tsx).
+function Photo({ name }: { name: "salon" | "dental" | "restaurant" }) {
   return (
-    <Tile className="bg-line text-graphite">
-      <p className="m-auto p-[0.6em] text-center">{heroMosaic.photoLabels[name]}</p>
+    <Tile className="bg-mist">
+      <IndustryPhoto id={name} className="h-full" sizes="(width >= 1024px) 200px, 33vw" />
     </Tile>
   );
 }
@@ -112,12 +111,14 @@ function Photo({ name }: { name: keyof typeof heroMosaic.photoLabels }) {
 // Order matches heroTiles in content/home.ts.
 const [websites, mobileApps, customSoftware, localSeo, automation, crm] = heroTiles;
 const [chat1, chat2] = heroMosaic.chats;
+const [automate, innovate, elevate] = heroWords;
 
 function Column1() {
   return (
     <>
       <Label tone="ink" text={websites} />
       <Chat {...chat1} />
+      <Word text={automate} />
       <Photo name="salon" />
       <Label tone="peach" text={localSeo} />
       <Booking selected={3} />
@@ -130,6 +131,7 @@ function Column2() {
     <>
       <Label tone="signal" text={mobileApps} />
       <Maps />
+      <Word text={innovate} />
       <Label tone="mist" text={automation} />
       <Photo name="dental" />
       <Reminder />
@@ -142,6 +144,7 @@ function Column3() {
     <>
       <Photo name="restaurant" />
       <Label tone="paper" text={crm} />
+      <Word text={elevate} />
       <Chat {...chat2} />
       <Label tone="ink" text={customSoftware} />
       <Booking selected={1} />

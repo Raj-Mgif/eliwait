@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contact, footer, nav } from "@/content/site";
+import { contact, footer, nav, socialProfiles } from "@/content/site";
 import { Logo } from "./Logo";
 
 // Set at build time; a static site picks up the new year on its next deploy.
@@ -29,6 +29,14 @@ export function Footer() {
           <li>WhatsApp: {contact.whatsappDisplay}</li>
           <li>Email: {contact.email}</li>
           <li>{contact.location}</li>
+          {socialProfiles.map((p) => (
+            <li key={p.href}>
+              <a href={p.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
+                {p.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
       <div className="border-t border-white/15">

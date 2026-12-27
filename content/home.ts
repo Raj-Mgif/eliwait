@@ -12,6 +12,9 @@ export const hero = {
 // Labels in the hero mosaic, one per service. components/HeroMosaic.tsx relies on this order.
 export const heroTiles = ["Websites", "Mobile apps", "Custom software", "Local SEO", "Automation", "CRM"];
 
+// One large centred word per mosaic column, left to right.
+export const heroWords = ["Automate", "Innovate", "Elevate"];
+
 // The other mosaic tiles. Glow Salon is a made-up demo business, not a client.
 export const heroMosaic = {
   chats: [
@@ -21,7 +24,6 @@ export const heroMosaic = {
   booking: { title: "Book a visit", times: ["10:00", "11:30", "2:00", "6:15"] },
   reminder: { title: "Reminder", text: "Your appointment is tomorrow at 11:00 am." },
   maps: { business: "Glow Salon", status: "Open now", action: "Directions" },
-  photoLabels: { salon: "[PHOTO: salon]", dental: "[PHOTO: dental]", restaurant: "[PHOTO: restaurant]" },
 };
 
 export const servicesSection = {

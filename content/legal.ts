@@ -2,7 +2,8 @@ import { contact } from "./site";
 
 // Privacy Policy and Terms. Drafts from the approved designs: have them reviewed by a lawyer before launch.
 
-const updated = "Last updated: [DATE]. Draft: have this reviewed by a lawyer before publishing.";
+// Not yet reviewed by a lawyer (docs/Missing-details.md).
+const updated = "Last updated: 27 December 2026.";
 
 export const privacy = {
   title: "Privacy Policy",
@@ -11,7 +12,7 @@ export const privacy = {
     { heading: "Who we are", text: `ELIWAIT Technologies, ${contact.location}. Contact: ${contact.email}.` },
     {
       heading: "What we collect",
-      text: "When you use the consultation form we collect your name, business name, phone number, email (if given), industry, the service you're interested in and your message. Our analytics count page visits without identifying you.",
+      text: "When you use the consultation form we collect your name, business name, phone number, email (if given), industry, the service you're interested in and your message.",
     },
     {
       heading: "Why we collect it",

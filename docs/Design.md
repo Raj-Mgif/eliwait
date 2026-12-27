@@ -98,11 +98,11 @@ Poppins from Google Fonts, weights 400, 600 and 700.
 
 ### Hero mosaic (`components/HeroMosaic.tsx`)
 
-- Three columns of five 4:5 tiles: service labels, chats, booking, reminder, Maps listing and photo slots. Decorative, so `aria-hidden` with nothing focusable.
+- Three columns of six 4:5 tiles: service labels, chats, booking, reminder, Maps listing, photo slots, and one Ink word card per column (Automate, Innovate, Elevate, centred, `heroWords` in `content/home.ts`). Decorative, so `aria-hidden` with nothing focusable.
 - Desktop: text column 520 px, tiles up to 200×250 px (they shrink between 1024 and 1248 px), 12 px gap, 20 px radius. Hero height is the screen minus the header, 640 to 880 px. Below 1024 px: a band 460 px tall (380 px on phones), 8 px gap, 16 px radius.
 - Columns 1 and 3 sit 86 px lower, column 2 sits 12 px higher (40% of that below 1024 px).
 - The selected booking time is Ink on Signal: white fails AA contrast at that size.
-- Photos: put `salon.jpg`, `dental.jpg` and `restaurant.jpg` (portrait 4:5, at least 600×750 px) in `public/images/hero/`, then restart or redeploy. Until then a Line-coloured placeholder shows.
+- Photos: the hero tiles and the industry cards share one square photo per industry, `public/images/industries/salon.jpg`, `dental.jpg` and `restaurant.jpg` (at least 1200×1200 px), cropped to each slot by `components/IndustryPhoto.tsx`. Restart or redeploy after adding one. A missing photo shows the placeholder.
 
 ## Our work page, top to bottom
 
@@ -115,7 +115,7 @@ Poppins from Google Fonts, weights 400, 600 and 700.
 ## Imagery
 
 - Phase 1: drawn product mockups in code (WhatsApp chat, booking screen, reminder, Google Maps listing), in brand colours.
-- Real photos go in fixed-ratio slots (4:3 for industries, 1:1 for team).
+- Real photos go in fixed-ratio slots (4:3 for industries). Until they arrive, each slot shows `components/PhotoPlaceholder.tsx`: Mist, the primary logo and "Photo coming soon" (a picture icon instead of the logo in slots under 160 px wide, where the logo would be under its 120 px minimum).
 - No stock photos that show other brands.
 - No emoji, gradients or decorative blobs.
 

@@ -4,18 +4,16 @@ Everything on the site that is a placeholder, a sample or a demo, found by runni
 
 ## 1. Business details (show on every page)
 
+City (Ghaziabad), phone and WhatsApp (+91 90057 29952) and email (support@eliwait.com) are filled in `content/site.ts` (2026-12-27).
+
 | Placeholder | Where it shows | File | Needed |
 |---|---|---|---|
-| `[YOUR CITY]` | Footer, Contact, Privacy, share images, JSON-LD, and the titles and descriptions of Home, About and Contact | `content/site.ts` (`business.city`) | City name. After changing it, check `npm test` still passes: `tests/seo.test.ts` checks title lengths |
-| `[YOUR NUMBER]` | Footer, Contact page, LocalBusiness JSON-LD | `content/site.ts` (`contact.whatsappDisplay`) | Phone written as the Google Business Profile shows it, e.g. `+91 98765 43210` |
-| `[YOUR EMAIL]` | Footer, Contact page, Privacy, Terms | `content/site.ts` (`contact.email`) | Public email address |
-| Social profiles | Nothing (footer has no social links yet), JSON-LD `sameAs` | `content/site.ts` (`socialProfiles`, empty) | Instagram, Facebook, LinkedIn URLs |
+| Social profiles | Footer and JSON-LD `sameAs`. Instagram added (2026-12-27) | `content/site.ts` (`socialProfiles`) | Facebook and LinkedIn URLs, if they exist |
 
 ## 2. Environment variables (no `.env.local` exists)
 
 | Variable | Effect while missing |
 |---|---|
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Every WhatsApp button opens `https://wa.me/?text=...` with **no number** |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Every valid form submission fails with 500 and the visitor sees the error message |
 | `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, `LEAD_FROM_EMAIL` | No lead email to the team |
 | `NEXT_PUBLIC_SITE_URL` | Canonicals, sitemap and share images point at `localhost` or the Vercel domain |
@@ -25,13 +23,12 @@ Also needed: the Supabase project with the `leads` table (SQL in `Database.md`),
 ## 3. Page content
 
 ### Home (`content/home.ts`, `content/industries.ts`)
-- Hero mosaic photos: `[PHOTO: salon]`, `[PHOTO: dental]`, `[PHOTO: restaurant]`. Add `public/images/hero/salon.jpg`, `dental.jpg`, `restaurant.jpg` (portrait 4:5, at least 600×750).
-- Industry photo slots: "Salon interior photo", "Clinic reception photo", "Restaurant photo" (grey boxes, 4:3).
+- Photos: the hero tiles and industry cards use `public/images/industries/<id>.jpg` (square, at least 1200×1200). Salon, dental and restaurant are AI-generated stand-ins (vidIQ, 2026-12-27), not real clients. Replace each with a real photo (same file name) when you have one.
 - Demo content in the mosaic, fine to keep but not real: "Glow Salon" Maps listing, the two chats, booking times, the reminder.
 - "Why ELIWAIT" points are proposed and not yet approved.
 
 ### Industries (`content/industries.ts`)
-- Photo slots: "Salon photo", "Clinic photo", "Restaurant photo" (grey boxes).
+- Photo slots use the same industry photos as Home (see above).
 
 ### Our work (`content/work.ts`)
 - The whole page is hidden for now (`showWorkPage = false`). The items below matter once it's switched back on.
@@ -40,12 +37,12 @@ Also needed: the Supabase project with the `leads` table (SQL in `Database.md`),
 - Splitmate app mockup uses demo data (Weekend trip, ₹1,250, Aman, Riya, hotel split).
 
 ### About (`content/about.ts`)
-- Story: `[YOUR STORY: why ELIWAIT was started, who started it and the first problem you saw local businesses struggle with.]`
-- Team: three members as `[NAME]` / `[ROLE]`, with grey "Team photo" boxes (1:1).
+- Story: written 2026-12-27 from the brand idea (local businesses losing customers to waiting). Check it matches how ELIWAIT really started and edit `content/about.ts` if not.
+- Team section removed: the team is not shown on the site for now.
 
 ### Privacy and Terms (`content/legal.ts`)
-- `Last updated: [DATE]. Draft: have this reviewed by a lawyer before publishing.`
-- Privacy says "Our analytics count page visits", but no analytics is installed.
+- Dated 27 December 2026; the draft notice was taken off the page. Still needs a lawyer's review.
+- The analytics sentence was removed from Privacy (no analytics installed). Put it back if analytics is added.
 
 ## 4. Brand files
 
@@ -63,7 +60,4 @@ Also needed: the Supabase project with the `leads` table (SQL in `Database.md`),
 ## 6. Specified but not built
 
 - Analytics (Vercel Web Analytics and the `cta_click`, `whatsapp_click`, `form_submit_*` events)
-- Footer social links
-- Links from the Home problem rows to their services
 - Logo spinner turn on load and cards fading up on scroll
-- The form without JavaScript: it posts form data, which the API rejects, so the lead is lost

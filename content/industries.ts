@@ -6,8 +6,6 @@ export const topIndustries = [
     id: "salon",
     name: "Salons & barber shops",
     summary: "A website clients can book from, reminders before every appointment and follow-ups that bring them back.",
-    photoLabel: "Salon interior photo",
-    pagePhotoLabel: "Salon photo",
     description: "Clients book by message and expect a quick answer. Missed messages become empty chairs.",
     bullets: [
       "Online and WhatsApp booking",
@@ -20,8 +18,6 @@ export const topIndustries = [
     id: "dental",
     name: "Dental clinics",
     summary: "A clinic website, an online appointment system and a Google listing patients can find.",
-    photoLabel: "Clinic reception photo",
-    pagePhotoLabel: "Clinic photo",
     description:
       "Patients need answers, confirmed appointments and reminders, without the front desk being on the phone all day.",
     bullets: [
@@ -35,8 +31,6 @@ export const topIndustries = [
     id: "restaurant",
     name: "Restaurants & cafes",
     summary: "An ordering app, a strong Google Maps listing and quick WhatsApp replies at busy times.",
-    photoLabel: "Restaurant photo",
-    pagePhotoLabel: "Restaurant photo",
     description: "Guests reserve, order and ask questions at the busiest times of day.",
     bullets: ["Table reservations", "WhatsApp ordering", "Digital menus", "Offers for repeat guests"],
   },

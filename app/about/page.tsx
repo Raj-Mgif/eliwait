@@ -1,12 +1,13 @@
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
 import { PageIntro } from "@/components/PageIntro";
+import { StoryIllustration } from "@/components/StoryIllustration";
 import { aboutPage } from "@/content/about";
 
 export const metadata = pageMetadata("/about");
 
 export default function AboutPage() {
-  const { story, mission, vision, howWeWork, team } = aboutPage;
+  const { story, mission, vision, howWeWork } = aboutPage;
   return (
     <>
       <JsonLd path="/about" />
@@ -14,7 +15,10 @@ export default function AboutPage() {
 
       <section className="bg-mist py-16 lg:py-20">
         <div className="wrap grid gap-6 lg:grid-cols-2 lg:gap-14">
-          <h2>{story.heading}</h2>
+          <div className="flex flex-col gap-10">
+            <h2>{story.heading}</h2>
+            <StoryIllustration {...story.illustration} />
+          </div>
           <div className="space-y-4 text-base lg:text-lg">
             {story.paragraphs.map((p) => (
               <p key={p}>{p}</p>
@@ -47,20 +51,6 @@ export default function AboutPage() {
             ))}
           </ul>
         </div>
-      </section>
-
-      <section className="wrap pt-16 lg:pt-24">
-        <h2>{team.heading}</h2>
-        <ul className="mt-10 grid gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-7">
-          {team.members.map((m, i) => (
-            <li key={i}>
-              {/* Photo slot, 1:1 (docs/Design.md). Placeholder until real photos arrive. */}
-              <div className="flex aspect-square items-center justify-center rounded-[20px] bg-line text-sm">{team.photoLabel}</div>
-              <h3 className="mt-5 text-lg lg:text-lg">{m.name}</h3>
-              <p className="mt-1 text-base">{m.role}</p>
-            </li>
-          ))}
-        </ul>
       </section>
     </>
   );

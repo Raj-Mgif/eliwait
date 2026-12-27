@@ -36,7 +36,7 @@ function breadcrumb(path: PagePath) {
 // No address, ratings or reviews: none are confirmed (docs/Agent.md rule 5).
 function homeNodes() {
   return [
-    { ...provider, logo: `${siteUrl}/brand/ELIWAIT-Technologies-primary-light.svg`, description: seo["/"].description, ...(socialProfiles.length ? { sameAs: socialProfiles } : {}) },
+    { ...provider, logo: `${siteUrl}/brand/ELIWAIT-Technologies-primary-light.svg`, description: seo["/"].description, ...(socialProfiles.length ? { sameAs: socialProfiles.map((p) => p.href) } : {}) },
     {
       "@type": "LocalBusiness",
       "@id": `${siteUrl}/#localbusiness`,
@@ -47,7 +47,7 @@ function homeNodes() {
       address: { "@type": "PostalAddress", addressLocality: business.city, addressCountry: "IN" },
       areaServed: area,
       parentOrganization: { "@id": orgId },
-      ...(socialProfiles.length ? { sameAs: socialProfiles } : {}),
+      ...(socialProfiles.length ? { sameAs: socialProfiles.map((p) => p.href) } : {}),
     },
   ];
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { Button } from "@/components/Button";
 import { HeroMosaic } from "@/components/HeroMosaic";
+import { IndustryPhoto } from "@/components/IndustryPhoto";
 import { hero, howItWorks, industriesSection, problemsSection, servicesSection, whyEliwait } from "@/content/home";
 import { topIndustries } from "@/content/industries";
 import { problems } from "@/content/problems";
@@ -68,7 +69,9 @@ function Problems() {
               <span className="line-through decoration-graphite/60">{p.problem}</span>
               <span className="flex gap-3 font-semibold text-ink">
                 <span aria-hidden="true" className="mt-[0.45em] size-3 shrink-0 rounded-full bg-signal" />
-                {p.solution}
+                <Link href={`/solutions#${p.service}`} className="underline-offset-4 hover:underline">
+                  {p.solution}
+                </Link>
               </span>
             </li>
           ))}
@@ -110,8 +113,8 @@ function Industries() {
       <div className="mt-10 grid gap-8 md:grid-cols-3 md:gap-7">
         {topIndustries.map((ind) => (
           <article key={ind.id}>
-            {/* Photo slot, 4:3 (docs/Design.md). Placeholder until real photos arrive. */}
-            <div className="flex aspect-[4/3] items-center justify-center rounded-[20px] bg-line text-sm">{ind.photoLabel}</div>
+            {/* Photo slot, 4:3 (docs/Design.md). */}
+            <IndustryPhoto id={ind.id} className="aspect-[4/3] rounded-[20px]" sizes="(width >= 768px) 33vw, 100vw" />
             <h3 className="mt-5 text-xl lg:text-xl">{ind.name}</h3>
             <p className="mt-2 text-base">{ind.summary}</p>
             <Link href={`/industries#${ind.id}`} className="mt-4 inline-block text-base font-semibold text-ember underline underline-offset-2">

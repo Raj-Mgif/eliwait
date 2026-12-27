@@ -72,4 +72,17 @@ describe("POST /api/contact", () => {
     expect(logged).toContain("lead email failed");
     expect(logged).not.toMatch(/9876543210|Test User|Test Salon/);
   });
+
+  it("handles a form posted without JavaScript: saves it and sends the visitor back to /contact", async () => {
+    const { POST } = await import("@/app/api/contact/route");
+    const form = (fields: Record<string, string>) =>
+      POST(new Request("http://localhost/api/contact", { method: "POST", headers: { "x-forwarded-for": `10.1.0.${++ipCount}` }, body: new URLSearchParams(fields) }));
+    const ok = await form({ name: "Test User", businessName: "Test Salon", phone: "98765 43210", industry: "salon", service: "automation", consent: "on", company: "" });
+    expect(ok.status).toBe(303);
+    expect(ok.headers.get("location")).toBe("http://localhost/contact?sent=1");
+    expect(saveLead.mock.calls[0][0].phone).toBe("919876543210");
+    const bad = await form({ name: "", phone: "1", consent: "on" });
+    expect(bad.headers.get("location")).toBe("http://localhost/contact?failed=1");
+    expect(saveLead).toHaveBeenCalledOnce();
+  });
 });

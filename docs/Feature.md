@@ -48,7 +48,7 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 - Six sections, salons, dental clinics and restaurants first, each with what ELIWAIT sets up and a call to action that preselects the industry on the form (`/contact?industry=salon`).
 
 ### F9. About
-- Story, mission, vision, approach (how ELIWAIT works with clients), team section with placeholders until real photos and names are given.
+- Story, mission, vision, approach (how ELIWAIT works with clients). No team section: the team is not shown on the site for now (2026-12-27).
 
 ### F10. Contact
 - Consultation form (F11), WhatsApp button, email link, city, and a short FAQ (4–6 questions).
@@ -61,6 +61,7 @@ Every Phase 1 feature with its acceptance criteria. Status: all planned.
 - The submit button shows a spinner and is disabled while sending.
 - Success: the form is replaced by "Thanks, we'll reply on WhatsApp within one working day" plus a WhatsApp button.
 - Failure: a message with the WhatsApp link as a fallback; typed data stays in the form.
+- Without JavaScript the form still posts (form-encoded); the API saves it and redirects to `/contact?sent=1` or `?failed=1` (docs/API.md).
 
 ### F12. Privacy Policy and Terms
 - Plain-language pages; Privacy explains what the form collects, why, how long it's kept (24 months) and how to ask for deletion.

@@ -18,7 +18,7 @@ Phase 1 uses click-to-chat links only, so there is no API, account approval or c
 
 ```ts
 const text = encodeURIComponent("Hi ELIWAIT, I'd like a free consultation");
-const href = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${text}`;
+const href = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || whatsapp.number}?text=${text}`; // falls back to content/site.ts
 ```
 
 - The number is in international format without `+` or spaces (e.g. `91XXXXXXXXXX`).

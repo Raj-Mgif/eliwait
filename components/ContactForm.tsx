@@ -21,6 +21,7 @@ export function PreselectedContactForm() {
       industry={pick(params.get("industry"), form.industries)}
       service={pick(params.get("service"), form.services)}
       utmSource={params.get("utm_source") ?? undefined}
+      initialStatus={params.has("sent") ? "success" : params.has("failed") ? "error" : "idle"}
     />
   );
 }
@@ -29,8 +30,18 @@ const inputClass =
   "block h-12 w-full rounded-[12px] border border-graphite/70 bg-paper px-4 text-base text-ink placeholder:text-graphite/70 aria-[invalid=true]:border-ember";
 const labelClass = "mb-2 block text-sm font-semibold text-ink";
 
-export function ContactForm({ industry = "", service = "", utmSource }: { industry?: string; service?: string; utmSource?: string }) {
-  const [status, setStatus] = useState<Status>("idle");
+export function ContactForm({
+  industry = "",
+  service = "",
+  utmSource,
+  initialStatus = "idle",
+}: {
+  industry?: string;
+  service?: string;
+  utmSource?: string;
+  initialStatus?: Status; // from ?sent=1 or ?failed=1 after a form posted without JavaScript
+}) {
+  const [status, setStatus] = useState<Status>(initialStatus);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {

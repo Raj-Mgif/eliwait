@@ -10,6 +10,8 @@ Saves a consultation request and emails the team.
 
 `Content-Type: application/json`
 
+A form posted before the page's script has loaded arrives form-encoded instead. It is validated and saved the same way, but the answer is a `303` redirect to `/contact?sent=1` (saved, or honeypot) or `/contact?failed=1` (any error), and the Contact page shows the success or error message.
+
 ```json
 {
   "name": "Priya Sharma",

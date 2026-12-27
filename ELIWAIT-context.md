@@ -218,7 +218,7 @@ The tests cover the schema, phone cleaning, rate limiter, every API outcome exce
 ## 12. Known gaps
 
 **Needed from the owner before launch**
-- City, phone, email: `[YOUR CITY]`, `[YOUR NUMBER]`, `[YOUR EMAIL]` in `content/site.ts`. These also appear in page titles, the footer, the Privacy page and JSON-LD.
+- City, phone, email: filled in `content/site.ts` (Ghaziabad, +91 90057 29952, support@eliwait.com). They also appear in page titles, the footer, the Privacy page and JSON-LD.
 - About page story, and team names, roles and photos.
 - Industry photos, favicon files (`app/icon.tsx` is a stand-in), alternate logo, social profile URLs.
 - Lawyer review and date for Privacy and Terms.

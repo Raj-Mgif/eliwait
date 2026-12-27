@@ -10,7 +10,13 @@ export const services = [
     bullets: ["Business websites", "Website redesign", "Landing pages"],
     pageSummary: "A new website, a redesign or a landing page, built to load fast on any phone.",
     pageBullets: ["Business websites", "Website redesign", "Landing pages"],
-    problems: ["No professional website", "An old site that doesn't work on phones", "Visitors who leave without getting in touch"],
+    problems: [
+      "No professional website",
+      "An old site that doesn't work on phones",
+      "Bookings that can't be made online",
+      "Customers struggling to find your information and services online",
+      "Lost customers due to slow, confusing or hard-to-use websites",
+    ],
   },
   {
     id: "mobile-apps",
@@ -53,7 +59,13 @@ export const services = [
       "Google and Meta ads",
       "Monthly performance reports",
     ],
-    problems: ["Hard to find on Google", "Competitors show up first on Maps", "No time to post on social media"],
+    problems: [
+      "Hard to find on Google",
+      "Competitors show up first on Maps",
+      "No time to post on social media",
+      "Low website traffic and few customer enquiries",
+      "Hard to build trust and visibility with local customers",
+    ],
   },
   {
     id: "automation",
@@ -64,9 +76,12 @@ export const services = [
     pageBullets: ["WhatsApp automation and chatbots", "Automated reminders and notifications", "Enquiry and lead management"],
     problems: [
       "Enquiries go unanswered while you're busy",
+      "Missed customer enquiries",
+      "Appointments managed by hand",
       "Messages after closing time",
       "Customers who don't show up",
-      "Leads forgotten without a follow-up",
+      "Hours lost to repetitive admin",
+      "Lost leads and inconsistent follow-ups",
     ],
   },
   {
@@ -76,7 +91,13 @@ export const services = [
     bullets: ["Customer management (CRM)", "Feedback and review collection", "Customer support tools", "Loyalty and retention"],
     pageSummary: "Keep customers coming back after their first visit.",
     pageBullets: ["Customer management (CRM)", "Feedback and review collection", "Customer support tools", "Loyalty and retention"],
-    problems: ["Customers forgotten after the first visit", "Few online reviews", "Customer details scattered across chats and notebooks"],
+    problems: [
+      "Customers forgotten after the first visit",
+      "Few online reviews",
+      "Customer details scattered across chats and notebooks",
+      "Slow replies to customer questions and complaints",
+      "Hard to keep customers engaged and coming back",
+    ],
   },
 ];
 

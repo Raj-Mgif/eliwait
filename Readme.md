@@ -58,6 +58,13 @@ Every change to the project is recorded here, and the affected docs are updated 
 
 | Date | Change | Docs updated |
 |---|---|---|
+| 2026-12-27 | Contact form works without JavaScript (form posts are saved, then redirect to /contact?sent=1); Home problem rows link to their service | API.md, Feature.md, Missing-details.md, Readme.md |
+| 2026-12-27 | Home mosaic: Automate, Innovate and Elevate word cards, one per column; About: "Our story" written, with a drawn phone illustration (`components/StoryIllustration.tsx`) | Design.md, Missing-details.md, Readme.md |
+| 2026-12-27 | Launch prep: AI-generated dental and restaurant photos; About story placeholder removed; legal pages dated, draft notice and analytics sentence removed | Missing-details.md, Readme.md |
+| 2026-12-27 | New "Problems it solves" lists for websites, marketing & SEO, automation and customer experience; Instagram link in the footer and JSON-LD | Missing-details.md, Readme.md |
+| 2026-12-27 | Industry photos: one square photo per industry in `public/images/industries/`, shared by the hero tiles and the cards (`components/IndustryPhoto.tsx`); AI-generated salon photo added | Design.md, Missing-details.md, Readme.md |
+| 2026-12-27 | Real city, phone/WhatsApp and email in `content/site.ts`; WhatsApp links fall back to that number when `NEXT_PUBLIC_WHATSAPP_NUMBER` isn't set | Missing-details.md, Readme.md |
+| 2026-12-27 | Branded "Photo coming soon" placeholder (`components/PhotoPlaceholder.tsx`) in the 9 photo slots on Home and Industries; About team section removed | Design.md, Feature.md, Missing-details.md, Readme.md |
 | 2026-12-27 | Our work page hidden for now: route moved to `app/_work` (404) and `showWorkPage = false` in `content/work.ts` drops its nav and footer link and sitemap entry | Feature.md, Readme.md |
 | 2026-12-27 | Footer tagline says "custom software" (also used to check that Vercel deploys on push) | Readme.md |
 | 2026-12-27 | List of every placeholder, sample and missing detail, from a full run of every page | Missing-details.md, Readme.md |
